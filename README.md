@@ -28,16 +28,18 @@ Generate your keys in the [MintMe settings](https://www.mintme.com/settings) and
 ```js
 import { Configuration, MintMeApi } from '@mintme/api';
 
-const keys = { 'X-API-ID': process.env.MINTME_API_ID, 'X-API-KEY': process.env.MINTME_API_KEY };
-const mintme = new MintMeApi(new Configuration({ apiKey: (name) => keys[name] }));
+const { MINTME_API_ID = '', MINTME_API_KEY = '' } = process.env;
+const mintme = new MintMeApi(new Configuration({
+    apiKey: (name) => (name === 'X-API-ID' ? MINTME_API_ID : MINTME_API_KEY),
+}));
 
 const { MINTME } = await mintme.getBalances();
 console.log(`${MINTME.available} MINTME ready to trade`);
 
-// Sell 10 MINTME for 0.001 USDT each
+// Sell 1000 MINTME for 0.001 USDT each
 const order = await mintme.placeOrder({
     orderRequest: {
-        base: 'MINTME', quote: 'USDT', action: 'sell', amountInput: '10', priceInput: '0.001',
+        base: 'MINTME', quote: 'USDT', action: 'sell', amountInput: '1000', priceInput: '0.001',
         donationAmount: '', marketPrice: false,
     },
 });
