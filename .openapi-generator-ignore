@@ -1,0 +1,6 @@
+# Written by hand, the generator leaves these alone
+README.md
+package.json
+.npmignore
+# The generated examples repeat the apiKey setting, README.md shows the working form
+docs/**

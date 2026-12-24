@@ -1,0 +1,11 @@
+# OpenAPI Generator settings, see "Generate the library again" in README.md
+generatorName: typescript-fetch
+inputSpec: /local/openapi.json
+outputDir: /local
+openapiNormalizer:
+  # one class, MintMeApi, with every method
+  SET_TAGS_FOR_ALL_OPERATIONS: MintMe
+additionalProperties:
+  npmName: '@mintme/api'
+  npmVersion: 1.0.0
+  importFileExtension: .js
