@@ -1,7 +1,7 @@
 {
   "name": "@mintme/api",
   "version": "1.0.0",
-  "description": "Official MintMe API library for JavaScript and TypeScript: live prices, order books, candles, trading and wallet",
+  "description": "Official MintMe API library for JavaScript and TypeScript: live prices, order books, candles, trading, wallet and token creation",
   "keywords": ["mintme", "crypto", "exchange", "trading", "token", "api"],
   "homepage": "https://www.mintme.com",
   "author": "MintMe (https://www.mintme.com)",

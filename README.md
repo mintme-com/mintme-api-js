@@ -3,7 +3,7 @@
 [MintMe](https://www.mintme.com) is where anyone creates a coin or token for free, without writing code, launches it on
 several blockchains and trades it with a community from day one. This library puts the whole exchange in your code:
 live prices, order books, trades and candles without an account, and trading, balances and withdrawals with a free API
-key. Every request and answer is typed, there are no dependencies, and it runs in Node.js 20 or newer and in the browser.
+key. You can also create a token and run it from code: posts, shop, bounties, airdrops, votes, rewards and webhooks. Every request and answer is typed, there are no dependencies, and it runs in Node.js 20 or newer and in the browser.
 
 ```sh
 npm install @mintme/api
@@ -19,7 +19,7 @@ const { MINTME_USDT } = await mintme.getTicker();
 console.log(`1 MINTME = ${MINTME_USDT.lastPrice} USDT`);
 ```
 
-Also without a key: `getOrderBook`, `getTrades`, `getCandles`, `getSummary`, `getAssets`. They work directly in a web page.
+Also without a key: `getOrderBook`, `getTrades`, `getCandles`, `getSummary`, `getAssets`, `getMarketRules`, `searchTokens`. They work directly in a web page.
 
 ## Trade with an API key
 
@@ -44,6 +44,15 @@ const order = await mintme.placeOrder({
     },
 });
 console.log(order.result === 1 ? `Order ${order.orderId} placed` : order.message);
+```
+
+## Create your own token, free of charge
+
+```js
+const token = await mintme.createToken({
+    createTokenRequest: { name: 'Moon Cats', description: 'The token of the Moon Cats community and its games.' },
+});
+console.log(`Your token is ready: ${token.url}`);
 ```
 
 Prices and amounts are strings, so no digit is ever lost. The [API documentation](https://www.mintme.com/dev/documentation/v2)

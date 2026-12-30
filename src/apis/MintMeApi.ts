@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * MintMe API
- * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
+ * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  A token from \"Sign in with MintMe\" belongs to a visitor of your website or game. It opens only the endpoints whose description names a scope the visitor agreed to, for example `/dev/api/v2/auth/user/me` with `profile`. Every other endpoint that needs credentials answers it with HTTP 403.  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime.js';
 import {
+    type Airdrop,
+    AirdropFromJSON,
+    AirdropToJSON,
+} from '../models/Airdrop.js';
+import {
     type Asset,
     AssetFromJSON,
     AssetToJSON,
@@ -23,6 +28,46 @@ import {
     BalanceResultFromJSON,
     BalanceResultToJSON,
 } from '../models/BalanceResult.js';
+import {
+    type BatchCancelResult,
+    BatchCancelResultFromJSON,
+    BatchCancelResultToJSON,
+} from '../models/BatchCancelResult.js';
+import {
+    type BatchOrderResult,
+    BatchOrderResultFromJSON,
+    BatchOrderResultToJSON,
+} from '../models/BatchOrderResult.js';
+import {
+    type Bounty,
+    BountyFromJSON,
+    BountyToJSON,
+} from '../models/Bounty.js';
+import {
+    type BountyApplicant,
+    BountyApplicantFromJSON,
+    BountyApplicantToJSON,
+} from '../models/BountyApplicant.js';
+import {
+    type BountyFields,
+    BountyFieldsFromJSON,
+    BountyFieldsToJSON,
+} from '../models/BountyFields.js';
+import {
+    type BuyTokenPromotion201Response,
+    BuyTokenPromotion201ResponseFromJSON,
+    BuyTokenPromotion201ResponseToJSON,
+} from '../models/BuyTokenPromotion201Response.js';
+import {
+    type BuyTokenPromotion400Response,
+    BuyTokenPromotion400ResponseFromJSON,
+    BuyTokenPromotion400ResponseToJSON,
+} from '../models/BuyTokenPromotion400Response.js';
+import {
+    type BuyTokenPromotionRequest,
+    BuyTokenPromotionRequestFromJSON,
+    BuyTokenPromotionRequestToJSON,
+} from '../models/BuyTokenPromotionRequest.js';
 import {
     type CancelBatchOrdersRequest,
     CancelBatchOrdersRequestFromJSON,
@@ -59,15 +104,200 @@ import {
     CoinGeckoTickerToJSON,
 } from '../models/CoinGeckoTicker.js';
 import {
+    type CommentInput,
+    CommentInputFromJSON,
+    CommentInputToJSON,
+} from '../models/CommentInput.js';
+import {
+    type ConfirmTokenWebsite200Response,
+    ConfirmTokenWebsite200ResponseFromJSON,
+    ConfirmTokenWebsite200ResponseToJSON,
+} from '../models/ConfirmTokenWebsite200Response.js';
+import {
+    type ConfirmTokenWebsiteRequest,
+    ConfirmTokenWebsiteRequestFromJSON,
+    ConfirmTokenWebsiteRequestToJSON,
+} from '../models/ConfirmTokenWebsiteRequest.js';
+import {
+    type ContestDetails,
+    ContestDetailsFromJSON,
+    ContestDetailsToJSON,
+} from '../models/ContestDetails.js';
+import {
+    type ContestEntry,
+    ContestEntryFromJSON,
+    ContestEntryToJSON,
+} from '../models/ContestEntry.js';
+import {
+    type CreateAirdropRequest,
+    CreateAirdropRequestFromJSON,
+    CreateAirdropRequestToJSON,
+} from '../models/CreateAirdropRequest.js';
+import {
+    type CreateContestRequest,
+    CreateContestRequestFromJSON,
+    CreateContestRequestToJSON,
+} from '../models/CreateContestRequest.js';
+import {
+    type CreateRewardLink201Response,
+    CreateRewardLink201ResponseFromJSON,
+    CreateRewardLink201ResponseToJSON,
+} from '../models/CreateRewardLink201Response.js';
+import {
+    type CreateRewardLinkRequest,
+    CreateRewardLinkRequestFromJSON,
+    CreateRewardLinkRequestToJSON,
+} from '../models/CreateRewardLinkRequest.js';
+import {
+    type CreateSignupBonusRequest,
+    CreateSignupBonusRequestFromJSON,
+    CreateSignupBonusRequestToJSON,
+} from '../models/CreateSignupBonusRequest.js';
+import {
+    type CreateTokenRequest,
+    CreateTokenRequestFromJSON,
+    CreateTokenRequestToJSON,
+} from '../models/CreateTokenRequest.js';
+import {
+    type CreateWebhook201Response,
+    CreateWebhook201ResponseFromJSON,
+    CreateWebhook201ResponseToJSON,
+} from '../models/CreateWebhook201Response.js';
+import {
+    type CreateWebhookRequest,
+    CreateWebhookRequestFromJSON,
+    CreateWebhookRequestToJSON,
+} from '../models/CreateWebhookRequest.js';
+import {
+    type CreatedToken,
+    CreatedTokenFromJSON,
+    CreatedTokenToJSON,
+} from '../models/CreatedToken.js';
+import {
     type Currency,
     CurrencyFromJSON,
     CurrencyToJSON,
 } from '../models/Currency.js';
 import {
+    type DeployToken202Response,
+    DeployToken202ResponseFromJSON,
+    DeployToken202ResponseToJSON,
+} from '../models/DeployToken202Response.js';
+import {
+    type DeployToken400Response,
+    DeployToken400ResponseFromJSON,
+    DeployToken400ResponseToJSON,
+} from '../models/DeployToken400Response.js';
+import {
+    type DeployToken409Response,
+    DeployToken409ResponseFromJSON,
+    DeployToken409ResponseToJSON,
+} from '../models/DeployToken409Response.js';
+import {
+    type DeployTokenRequest,
+    DeployTokenRequestFromJSON,
+    DeployTokenRequestToJSON,
+} from '../models/DeployTokenRequest.js';
+import {
+    type EditContestEntryRequest,
+    EditContestEntryRequestFromJSON,
+    EditContestEntryRequestToJSON,
+} from '../models/EditContestEntryRequest.js';
+import {
+    type EditContestRequest,
+    EditContestRequestFromJSON,
+    EditContestRequestToJSON,
+} from '../models/EditContestRequest.js';
+import {
     type ErrorResponse,
     ErrorResponseFromJSON,
     ErrorResponseToJSON,
 } from '../models/ErrorResponse.js';
+import {
+    type GetDiscordRoles200Response,
+    GetDiscordRoles200ResponseFromJSON,
+    GetDiscordRoles200ResponseToJSON,
+} from '../models/GetDiscordRoles200Response.js';
+import {
+    type GetNotificationSettings200ResponseValue,
+    GetNotificationSettings200ResponseValueFromJSON,
+    GetNotificationSettings200ResponseValueToJSON,
+} from '../models/GetNotificationSettings200ResponseValue.js';
+import {
+    type GetNotifications200ResponseInner,
+    GetNotifications200ResponseInnerFromJSON,
+    GetNotifications200ResponseInnerToJSON,
+} from '../models/GetNotifications200ResponseInner.js';
+import {
+    type GetPromotionHistory200ResponseInner,
+    GetPromotionHistory200ResponseInnerFromJSON,
+    GetPromotionHistory200ResponseInnerToJSON,
+} from '../models/GetPromotionHistory200ResponseInner.js';
+import {
+    type GetTokenDeployment200Response,
+    GetTokenDeployment200ResponseFromJSON,
+    GetTokenDeployment200ResponseToJSON,
+} from '../models/GetTokenDeployment200Response.js';
+import {
+    type GetTokenDeployment503Response,
+    GetTokenDeployment503ResponseFromJSON,
+    GetTokenDeployment503ResponseToJSON,
+} from '../models/GetTokenDeployment503Response.js';
+import {
+    type GetTokenDeploymentMining200Response,
+    GetTokenDeploymentMining200ResponseFromJSON,
+    GetTokenDeploymentMining200ResponseToJSON,
+} from '../models/GetTokenDeploymentMining200Response.js';
+import {
+    type GetTokenHolders200Response,
+    GetTokenHolders200ResponseFromJSON,
+    GetTokenHolders200ResponseToJSON,
+} from '../models/GetTokenHolders200Response.js';
+import {
+    type GetTokenPromotion200Response,
+    GetTokenPromotion200ResponseFromJSON,
+    GetTokenPromotion200ResponseToJSON,
+} from '../models/GetTokenPromotion200Response.js';
+import {
+    type GetTokenSales200Response,
+    GetTokenSales200ResponseFromJSON,
+    GetTokenSales200ResponseToJSON,
+} from '../models/GetTokenSales200Response.js';
+import {
+    type GetTokenWebsiteFile200Response,
+    GetTokenWebsiteFile200ResponseFromJSON,
+    GetTokenWebsiteFile200ResponseToJSON,
+} from '../models/GetTokenWebsiteFile200Response.js';
+import {
+    type Holdings,
+    HoldingsFromJSON,
+    HoldingsToJSON,
+} from '../models/Holdings.js';
+import {
+    type LikeComment200Response,
+    LikeComment200ResponseFromJSON,
+    LikeComment200ResponseToJSON,
+} from '../models/LikeComment200Response.js';
+import {
+    type LikePost200Response,
+    LikePost200ResponseFromJSON,
+    LikePost200ResponseToJSON,
+} from '../models/LikePost200Response.js';
+import {
+    type ListContests200Response,
+    ListContests200ResponseFromJSON,
+    ListContests200ResponseToJSON,
+} from '../models/ListContests200Response.js';
+import {
+    type ListConversations200ResponseInner,
+    ListConversations200ResponseInnerFromJSON,
+    ListConversations200ResponseInnerToJSON,
+} from '../models/ListConversations200ResponseInner.js';
+import {
+    type MarketRules,
+    MarketRulesFromJSON,
+    MarketRulesToJSON,
+} from '../models/MarketRules.js';
 import {
     type MarketStatus,
     MarketStatusFromJSON,
@@ -104,15 +334,130 @@ import {
     OrderResultToJSON,
 } from '../models/OrderResult.js';
 import {
+    type OwnedToken,
+    OwnedTokenFromJSON,
+    OwnedTokenToJSON,
+} from '../models/OwnedToken.js';
+import {
+    type PayContestRequest,
+    PayContestRequestFromJSON,
+    PayContestRequestToJSON,
+} from '../models/PayContestRequest.js';
+import {
     type PlaceBatchOrdersRequest,
     PlaceBatchOrdersRequestFromJSON,
     PlaceBatchOrdersRequestToJSON,
 } from '../models/PlaceBatchOrdersRequest.js';
 import {
+    type PlaceTokenInitialOrders201Response,
+    PlaceTokenInitialOrders201ResponseFromJSON,
+    PlaceTokenInitialOrders201ResponseToJSON,
+} from '../models/PlaceTokenInitialOrders201Response.js';
+import {
+    type PlaceTokenInitialOrdersRequest,
+    PlaceTokenInitialOrdersRequestFromJSON,
+    PlaceTokenInitialOrdersRequestToJSON,
+} from '../models/PlaceTokenInitialOrdersRequest.js';
+import {
+    type PostComment,
+    PostCommentFromJSON,
+    PostCommentToJSON,
+} from '../models/PostComment.js';
+import {
+    type PrivateMessage,
+    PrivateMessageFromJSON,
+    PrivateMessageToJSON,
+} from '../models/PrivateMessage.js';
+import {
+    type PublicToken,
+    PublicTokenFromJSON,
+    PublicTokenToJSON,
+} from '../models/PublicToken.js';
+import {
+    type RewardLink,
+    RewardLinkFromJSON,
+    RewardLinkToJSON,
+} from '../models/RewardLink.js';
+import {
+    type RewardReservationFailure,
+    RewardReservationFailureFromJSON,
+    RewardReservationFailureToJSON,
+} from '../models/RewardReservationFailure.js';
+import {
+    type SearchTokens200ResponseInner,
+    SearchTokens200ResponseInnerFromJSON,
+    SearchTokens200ResponseInnerToJSON,
+} from '../models/SearchTokens200ResponseInner.js';
+import {
+    type SendConversationMessage403Response,
+    SendConversationMessage403ResponseFromJSON,
+    SendConversationMessage403ResponseToJSON,
+} from '../models/SendConversationMessage403Response.js';
+import {
+    type SendConversationMessageRequest,
+    SendConversationMessageRequestFromJSON,
+    SendConversationMessageRequestToJSON,
+} from '../models/SendConversationMessageRequest.js';
+import {
+    type SetDiscordRoleLimit200Response,
+    SetDiscordRoleLimit200ResponseFromJSON,
+    SetDiscordRoleLimit200ResponseToJSON,
+} from '../models/SetDiscordRoleLimit200Response.js';
+import {
+    type SetDiscordRoleLimitRequest,
+    SetDiscordRoleLimitRequestFromJSON,
+    SetDiscordRoleLimitRequestToJSON,
+} from '../models/SetDiscordRoleLimitRequest.js';
+import {
+    type ShopFields,
+    ShopFieldsFromJSON,
+    ShopFieldsToJSON,
+} from '../models/ShopFields.js';
+import {
+    type ShopOrder,
+    ShopOrderFromJSON,
+    ShopOrderToJSON,
+} from '../models/ShopOrder.js';
+import {
+    type ShopProduct,
+    ShopProductFromJSON,
+    ShopProductToJSON,
+} from '../models/ShopProduct.js';
+import {
+    type SignedInUser,
+    SignedInUserFromJSON,
+    SignedInUserToJSON,
+} from '../models/SignedInUser.js';
+import {
+    type SignupBonus,
+    SignupBonusFromJSON,
+    SignupBonusToJSON,
+} from '../models/SignupBonus.js';
+import {
     type Ticker,
     TickerFromJSON,
     TickerToJSON,
 } from '../models/Ticker.js';
+import {
+    type TokenPageUpdate,
+    TokenPageUpdateFromJSON,
+    TokenPageUpdateToJSON,
+} from '../models/TokenPageUpdate.js';
+import {
+    type TokenPost,
+    TokenPostFromJSON,
+    TokenPostToJSON,
+} from '../models/TokenPost.js';
+import {
+    type TokenPostFields,
+    TokenPostFieldsFromJSON,
+    TokenPostFieldsToJSON,
+} from '../models/TokenPostFields.js';
+import {
+    type TokenVote,
+    TokenVoteFromJSON,
+    TokenVoteToJSON,
+} from '../models/TokenVote.js';
 import {
     type Trade,
     TradeFromJSON,
@@ -124,15 +469,40 @@ import {
     TransactionToJSON,
 } from '../models/Transaction.js';
 import {
+    type UpdateNotificationSettingsRequestValue,
+    UpdateNotificationSettingsRequestValueFromJSON,
+    UpdateNotificationSettingsRequestValueToJSON,
+} from '../models/UpdateNotificationSettingsRequestValue.js';
+import {
+    type UploadTokenImage201Response,
+    UploadTokenImage201ResponseFromJSON,
+    UploadTokenImage201ResponseToJSON,
+} from '../models/UploadTokenImage201Response.js';
+import {
     type UserDeal,
     UserDealFromJSON,
     UserDealToJSON,
 } from '../models/UserDeal.js';
 import {
+    type UserOrder,
+    UserOrderFromJSON,
+    UserOrderToJSON,
+} from '../models/UserOrder.js';
+import {
     type WebSocketHash,
     WebSocketHashFromJSON,
     WebSocketHashToJSON,
 } from '../models/WebSocketHash.js';
+import {
+    type Webhook,
+    WebhookFromJSON,
+    WebhookToJSON,
+} from '../models/Webhook.js';
+import {
+    type WithdrawRefused,
+    WithdrawRefusedFromJSON,
+    WithdrawRefusedToJSON,
+} from '../models/WithdrawRefused.js';
 import {
     type WithdrawRequest,
     WithdrawRequestFromJSON,
@@ -143,6 +513,46 @@ import {
     WithdrawResultFromJSON,
     WithdrawResultToJSON,
 } from '../models/WithdrawResult.js';
+
+export interface AcceptBountyApplicantRequest {
+    /**
+     * Bounty ID
+     */
+    id: number;
+    /**
+     * ID from the applicant list for this bounty
+     */
+    personId: number;
+}
+
+export interface AddPostCommentRequest {
+    /**
+     * Post ID
+     */
+    id: number;
+    /**
+     * 
+     */
+    commentInput: CommentInput;
+}
+
+export interface BlockConversationParticipantRequest {
+    /**
+     * Conversation ID
+     */
+    id: number;
+}
+
+export interface BuyTokenPromotionOperationRequest {
+    /**
+     * Token name with spaces encoded as %20 or dashes
+     */
+    name: string;
+    /**
+     * 
+     */
+    buyTokenPromotionRequest: BuyTokenPromotionRequest;
+}
 
 export interface CancelBatchOrdersOperationRequest {
     /**
@@ -166,6 +576,545 @@ export interface CancelOrderRequest {
     quote: string;
 }
 
+export interface CancelRewardLinkRequest {
+    /**
+     * 
+     */
+    id: number;
+}
+
+export interface ConfirmTokenWebsiteOperationRequest {
+    /**
+     * Use dashes or %20 for spaces
+     */
+    name: string;
+    /**
+     * 
+     */
+    confirmTokenWebsiteRequest: ConfirmTokenWebsiteRequest;
+}
+
+export interface CreateAirdropOperationRequest {
+    /**
+     * Your token name. Use dashes or %20 for spaces.
+     */
+    name: string;
+    /**
+     * 
+     */
+    createAirdropRequest: CreateAirdropRequest;
+}
+
+export interface CreateBountyRequest {
+    /**
+     * Token name with dashes or encoded spaces
+     */
+    name: string;
+    /**
+     * 
+     */
+    bountyFields: BountyFields;
+}
+
+export interface CreateContestOperationRequest {
+    /**
+     * Use dashes or URL-encode spaces
+     */
+    name: string;
+    /**
+     * 
+     */
+    createContestRequest: CreateContestRequest;
+}
+
+export interface CreateProductRequest {
+    /**
+     * Token name with dashes or encoded spaces
+     */
+    name: string;
+    /**
+     * 
+     */
+    shopFields: ShopFields;
+}
+
+export interface CreateRewardLinkOperationRequest {
+    /**
+     * 
+     */
+    createRewardLinkRequest: CreateRewardLinkRequest;
+}
+
+export interface CreateSignupBonusOperationRequest {
+    /**
+     * Your token name, with spaces or dashes
+     */
+    name: string;
+    /**
+     * 
+     */
+    createSignupBonusRequest: CreateSignupBonusRequest;
+}
+
+export interface CreateTokenOperationRequest {
+    /**
+     * JSON Payload
+     */
+    createTokenRequest: CreateTokenRequest;
+}
+
+export interface CreateTokenPostRequest {
+    /**
+     * Token name with spaces or dashes
+     */
+    name: string;
+    /**
+     * 
+     */
+    tokenPostFields: TokenPostFields;
+}
+
+export interface CreateTokenVoteRequest {
+    /**
+     * Token name, with spaces encoded or replaced by dashes
+     */
+    name: string;
+    /**
+     * 
+     */
+    title: string;
+    /**
+     * 
+     */
+    description: string;
+    /**
+     * No more than three months ahead. The site gives holders at least one hour to vote.
+     */
+    endDate: Date;
+    /**
+     * 
+     */
+    options0Title: string;
+    /**
+     * 
+     */
+    options1Title: string;
+    /**
+     * 
+     */
+    options0Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options1Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options2Title?: string | undefined;
+    /**
+     * 
+     */
+    options2Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options3Title?: string | undefined;
+    /**
+     * 
+     */
+    options3Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options4Title?: string | undefined;
+    /**
+     * 
+     */
+    options4Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options5Title?: string | undefined;
+    /**
+     * 
+     */
+    options5Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options6Title?: string | undefined;
+    /**
+     * 
+     */
+    options6Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options7Title?: string | undefined;
+    /**
+     * 
+     */
+    options7Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options8Title?: string | undefined;
+    /**
+     * 
+     */
+    options8Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options9Title?: string | undefined;
+    /**
+     * 
+     */
+    options9Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options10Title?: string | undefined;
+    /**
+     * 
+     */
+    options10Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options11Title?: string | undefined;
+    /**
+     * 
+     */
+    options11Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options12Title?: string | undefined;
+    /**
+     * 
+     */
+    options12Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options13Title?: string | undefined;
+    /**
+     * 
+     */
+    options13Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options14Title?: string | undefined;
+    /**
+     * 
+     */
+    options14Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options15Title?: string | undefined;
+    /**
+     * 
+     */
+    options15Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options16Title?: string | undefined;
+    /**
+     * 
+     */
+    options16Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options17Title?: string | undefined;
+    /**
+     * 
+     */
+    options17Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options18Title?: string | undefined;
+    /**
+     * 
+     */
+    options18Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options19Title?: string | undefined;
+    /**
+     * 
+     */
+    options19Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options20Title?: string | undefined;
+    /**
+     * 
+     */
+    options20Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options21Title?: string | undefined;
+    /**
+     * 
+     */
+    options21Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options22Title?: string | undefined;
+    /**
+     * 
+     */
+    options22Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options23Title?: string | undefined;
+    /**
+     * 
+     */
+    options23Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options24Title?: string | undefined;
+    /**
+     * 
+     */
+    options24Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options25Title?: string | undefined;
+    /**
+     * 
+     */
+    options25Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options26Title?: string | undefined;
+    /**
+     * 
+     */
+    options26Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options27Title?: string | undefined;
+    /**
+     * 
+     */
+    options27Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options28Title?: string | undefined;
+    /**
+     * 
+     */
+    options28Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options29Title?: string | undefined;
+    /**
+     * 
+     */
+    options29Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options30Title?: string | undefined;
+    /**
+     * 
+     */
+    options30Image?: Blob | undefined;
+    /**
+     * 
+     */
+    options31Title?: string | undefined;
+    /**
+     * 
+     */
+    options31Image?: Blob | undefined;
+}
+
+export interface CreateWebhookOperationRequest {
+    /**
+     * JSON Payload
+     */
+    createWebhookRequest: CreateWebhookRequest;
+}
+
+export interface DeleteBountyRequest {
+    /**
+     * Bounty ID
+     */
+    id: number;
+}
+
+export interface DeletePostCommentRequest {
+    /**
+     * Comment ID
+     */
+    id: number;
+}
+
+export interface DeleteProductRequest {
+    /**
+     * Product ID
+     */
+    id: number;
+}
+
+export interface DeleteSignupBonusRequest {
+    /**
+     * Your token name, with spaces or dashes
+     */
+    name: string;
+}
+
+export interface DeleteTokenInitialOrdersRequest {
+    /**
+     * 
+     */
+    name: string;
+    /**
+     * Price currency
+     */
+    market?: string | undefined;
+}
+
+export interface DeleteTokenPostRequest {
+    /**
+     * Post number
+     */
+    id: number;
+}
+
+export interface DeleteTokenVoteRequest {
+    /**
+     * Vote ID
+     */
+    id: number;
+}
+
+export interface DeleteWebhookRequest {
+    /**
+     * Webhook identifier
+     */
+    id: number;
+}
+
+export interface DeliverProductOrderRequest {
+    /**
+     * Product ID
+     */
+    id: number;
+    /**
+     * Order ID for this product
+     */
+    orderId: number;
+}
+
+export interface DeployTokenOperationRequest {
+    /**
+     * 
+     */
+    name: string;
+    /**
+     * 
+     */
+    deployTokenRequest: DeployTokenRequest;
+}
+
+export interface EditBountyRequest {
+    /**
+     * Bounty ID
+     */
+    id: number;
+    /**
+     * 
+     */
+    bountyFields: BountyFields;
+}
+
+export interface EditContestOperationRequest {
+    /**
+     * 
+     */
+    id: number;
+    /**
+     * 
+     */
+    editContestRequest: EditContestRequest;
+}
+
+export interface EditContestEntryOperationRequest {
+    /**
+     * 
+     */
+    id: number;
+    /**
+     * 
+     */
+    entryId: number;
+    /**
+     * 
+     */
+    editContestEntryRequest: EditContestEntryRequest;
+}
+
+export interface EditPostCommentRequest {
+    /**
+     * Comment ID
+     */
+    id: number;
+    /**
+     * 
+     */
+    commentInput: CommentInput;
+}
+
+export interface EditProductRequest {
+    /**
+     * Product ID
+     */
+    id: number;
+    /**
+     * 
+     */
+    shopFields: ShopFields;
+}
+
+export interface EditTokenPostRequest {
+    /**
+     * Post number
+     */
+    id: number;
+    /**
+     * 
+     */
+    tokenPostFields: TokenPostFields;
+}
+
+export interface EndAirdropRequest {
+    /**
+     * Your token name. Use dashes or %20 for spaces.
+     */
+    name: string;
+}
+
 export interface GetActiveOrdersRequest {
     /**
      * Base name
@@ -187,6 +1136,20 @@ export interface GetActiveOrdersRequest {
      * Order side (sell|buy)
      */
     side: GetActiveOrdersSideEnum;
+}
+
+export interface GetAirdropRequest {
+    /**
+     * Your token name. Use dashes or %20 for spaces.
+     */
+    name: string;
+}
+
+export interface GetBountyRequest {
+    /**
+     * Bounty ID
+     */
+    id: number;
 }
 
 export interface GetCandlesRequest {
@@ -238,6 +1201,24 @@ export interface GetCoinGeckoOrderBookRequest {
     depth?: number | undefined;
 }
 
+export interface GetContestRequest {
+    /**
+     * 
+     */
+    id: number;
+}
+
+export interface GetConversationMessagesRequest {
+    /**
+     * Conversation ID
+     */
+    id: number;
+    /**
+     * Only messages with a higher ID
+     */
+    after?: number | undefined;
+}
+
 export interface GetCurrenciesRequest {
     /**
      * Results offset [>=0]
@@ -267,6 +1248,13 @@ export interface GetDepositWithdrawHistoryRequest {
     limit: number;
 }
 
+export interface GetDiscordRolesRequest {
+    /**
+     * Your token name, with spaces encoded or replaced by dashes
+     */
+    name: string;
+}
+
 export interface GetFinishedOrdersRequest {
     /**
      * Base name
@@ -286,6 +1274,17 @@ export interface GetFinishedOrdersRequest {
     lastId?: number | undefined;
 }
 
+export interface GetHoldingsRequest {
+    /**
+     * Token name
+     */
+    token: string;
+    /**
+     * Amount to hold: a positive decimal number with up to 12 decimal places. Without it any amount above zero counts.
+     */
+    min?: string | undefined;
+}
+
 export interface GetMarketRequest {
     /**
      * Base name
@@ -301,6 +1300,21 @@ export interface GetMarketRequest {
     interval?: GetMarketIntervalEnum | undefined;
 }
 
+export interface GetMarketRulesRequest {
+    /**
+     * Return only this market, BASE_QUOTE as in the market field, for example MINTME_USDT. Offset and limit are then ignored.
+     */
+    market?: string | undefined;
+    /**
+     * Results offset [>=0]. Optional; with offset or limit, pages through all markets.
+     */
+    offset?: number | undefined;
+    /**
+     * Results limit [>=1]. Optional; with offset or limit, pages through all markets.
+     */
+    limit?: number | undefined;
+}
+
 export interface GetMarketsRequest {
     /**
      * Results offset [>=0]
@@ -310,6 +1324,32 @@ export interface GetMarketsRequest {
      * Results limit [1-500]
      */
     limit: number;
+}
+
+export interface GetNotificationsRequest {
+    /**
+     * Send the saved id unchanged as text to get only newer notifications.
+     */
+    after?: string | undefined;
+    /**
+     * Comma-separated kinds. Omit for all. A shop purchase is reward.participant.
+     */
+    types?: Array<GetNotificationsTypesEnum> | undefined;
+}
+
+export interface GetOrderRequest {
+    /**
+     * Order identifier
+     */
+    id: number;
+    /**
+     * Base name
+     */
+    base: string;
+    /**
+     * Quote name
+     */
+    quote: string;
 }
 
 export interface GetOrderBookRequest {
@@ -325,6 +1365,52 @@ export interface GetOrderBookRequest {
      * Level 1 – Only the best bid and ask. Level 2 – Orders summed by price, best price first. Level 3 – Complete order book, no aggregation. Missing: level 2.
      */
     level?: number | undefined;
+}
+
+export interface GetOwnTokenRequest {
+    /**
+     * Use dashes or %20 for spaces
+     */
+    name: string;
+}
+
+export interface GetProductRequest {
+    /**
+     * Product ID
+     */
+    id: number;
+}
+
+export interface GetPromotionHistoryRequest {
+    /**
+     * 
+     */
+    offset?: number | undefined;
+    /**
+     * 
+     */
+    limit?: number | undefined;
+}
+
+export interface GetPublicTokenRequest {
+    /**
+     * Use dashes or %20 for spaces
+     */
+    name: string;
+}
+
+export interface GetRewardLinkRequest {
+    /**
+     * 
+     */
+    id: number;
+}
+
+export interface GetSignupBonusRequest {
+    /**
+     * Your token name, with spaces or dashes
+     */
+    name: string;
 }
 
 export interface GetSummaryRequest {
@@ -347,6 +1433,94 @@ export interface GetTickerRequest {
      * Results limit [>=1]. Optional; with offset or limit, pages through all markets.
      */
     limit?: number | undefined;
+}
+
+export interface GetTokenDeploymentRequest {
+    /**
+     * Your token name, with spaces encoded or replaced by dashes
+     */
+    name: string;
+}
+
+export interface GetTokenDeploymentMiningRequest {
+    /**
+     * 
+     */
+    name: string;
+}
+
+export interface GetTokenHoldersRequest {
+    /**
+     * Your token name. Use dashes or encoded spaces.
+     */
+    name: string;
+    /**
+     * Number of matching holders to skip
+     */
+    offset?: number | undefined;
+    /**
+     * Maximum number of holders to return
+     */
+    limit?: number | undefined;
+    /**
+     * Include holders with at least this amount. Use a nonnegative number with up to 12 decimal places.
+     */
+    min?: string | undefined;
+}
+
+export interface GetTokenPostRequest {
+    /**
+     * Post number
+     */
+    id: number;
+}
+
+export interface GetTokenPromotionRequest {
+    /**
+     * Token name with spaces encoded as %20 or dashes
+     */
+    name: string;
+}
+
+export interface GetTokenSalesRequest {
+    /**
+     * Token name with spaces or dashes
+     */
+    name: string;
+    /**
+     * First Unix second to include (default 12 months ago)
+     */
+    start?: number | undefined;
+    /**
+     * Last Unix second to include (default now)
+     */
+    end?: number | undefined;
+    /**
+     * Number of trades to skip
+     */
+    offset?: number | undefined;
+    /**
+     * Maximum trades per page
+     */
+    limit?: number | undefined;
+    /**
+     * 
+     */
+    format?: GetTokenSalesFormatEnum | undefined;
+}
+
+export interface GetTokenVoteRequest {
+    /**
+     * Vote ID
+     */
+    id: number;
+}
+
+export interface GetTokenWebsiteFileRequest {
+    /**
+     * Use dashes or %20 for spaces
+     */
+    name: string;
 }
 
 export interface GetTradesRequest {
@@ -376,6 +1550,172 @@ export interface GetUserFinishedOrdersRequest {
      * Results limit [1-101]
      */
     limit: number;
+    /**
+     * Base name, together with quote: only trades of this market
+     */
+    base?: string | undefined;
+    /**
+     * Quote name, together with base
+     */
+    quote?: string | undefined;
+    /**
+     * Inclusive trade time in Unix seconds (default 12 months ago)
+     */
+    start?: number | undefined;
+    /**
+     * Inclusive trade time in Unix seconds (default now)
+     */
+    end?: number | undefined;
+    /**
+     * Side of the user in the trade (sell|buy)
+     */
+    side?: GetUserFinishedOrdersSideEnum | undefined;
+}
+
+export interface LikeCommentRequest {
+    /**
+     * Comment ID
+     */
+    id: number;
+}
+
+export interface LikePostRequest {
+    /**
+     * Post ID
+     */
+    id: number;
+}
+
+export interface ListBountiesRequest {
+    /**
+     * Token name with dashes or encoded spaces
+     */
+    name: string;
+}
+
+export interface ListBountyApplicantsRequest {
+    /**
+     * Bounty ID
+     */
+    id: number;
+}
+
+export interface ListContestsRequest {
+    /**
+     * Use dashes or URL-encode spaces
+     */
+    name: string;
+    /**
+     * Number of contests to skip
+     */
+    offset?: number | undefined;
+}
+
+export interface ListPostCommentsRequest {
+    /**
+     * Post ID
+     */
+    id: number;
+    /**
+     * Only IDs greater than this comment ID
+     */
+    after?: number | undefined;
+}
+
+export interface ListProductOrdersRequest {
+    /**
+     * Product ID
+     */
+    id: number;
+}
+
+export interface ListProductsRequest {
+    /**
+     * Token name with dashes or encoded spaces
+     */
+    name: string;
+}
+
+export interface ListRewardLinksRequest {
+    /**
+     * 
+     */
+    token?: string | undefined;
+    /**
+     * 
+     */
+    status?: ListRewardLinksStatusEnum | undefined;
+    /**
+     * 
+     */
+    reference?: string | undefined;
+    /**
+     * 
+     */
+    offset?: number | undefined;
+    /**
+     * 
+     */
+    limit?: number | undefined;
+}
+
+export interface ListTokenPostsRequest {
+    /**
+     * Token name with spaces or dashes
+     */
+    name: string;
+    /**
+     * Posts to skip
+     */
+    offset?: number | undefined;
+    /**
+     * Posts to return
+     */
+    limit?: number | undefined;
+}
+
+export interface ListTokenVotesRequest {
+    /**
+     * Token name, with spaces encoded or replaced by dashes
+     */
+    name: string;
+    /**
+     * Votes to skip
+     */
+    offset?: number | undefined;
+    /**
+     * Votes per page
+     */
+    limit?: number | undefined;
+}
+
+export interface MarkConversationReadRequest {
+    /**
+     * Conversation ID
+     */
+    id: number;
+}
+
+export interface PayBountyApplicantRequest {
+    /**
+     * Bounty ID
+     */
+    id: number;
+    /**
+     * ID from the applicant list for this bounty
+     */
+    personId: number;
+}
+
+export interface PayContestOperationRequest {
+    /**
+     * 
+     */
+    id: number;
+    /**
+     * 
+     */
+    payContestRequest: PayContestRequest;
 }
 
 export interface PlaceBatchOrdersOperationRequest {
@@ -392,6 +1732,145 @@ export interface PlaceOrderRequest {
     orderRequest: OrderRequest;
 }
 
+export interface PlaceTokenInitialOrdersOperationRequest {
+    /**
+     * 
+     */
+    name: string;
+    /**
+     * 
+     */
+    placeTokenInitialOrdersRequest: PlaceTokenInitialOrdersRequest;
+}
+
+export interface RefundProductOrderRequest {
+    /**
+     * Product ID
+     */
+    id: number;
+    /**
+     * Order ID for this product
+     */
+    orderId: number;
+}
+
+export interface RemoveBountyApplicantRequest {
+    /**
+     * Bounty ID
+     */
+    id: number;
+    /**
+     * ID from the applicant list for this bounty
+     */
+    personId: number;
+}
+
+export interface RemoveDiscordRoleLimitRequest {
+    /**
+     * Your token name
+     */
+    name: string;
+    /**
+     * Discord role ID from getDiscordRoles
+     */
+    roleId: string;
+}
+
+export interface SearchTokensRequest {
+    /**
+     * Case-insensitive prefix. Leave empty for all public tokens.
+     */
+    search?: string | undefined;
+    /**
+     * Number of matches to skip
+     */
+    offset?: number | undefined;
+    /**
+     * 
+     */
+    limit?: number | undefined;
+}
+
+export interface SendConversationMessageOperationRequest {
+    /**
+     * Conversation ID
+     */
+    id: number;
+    /**
+     * 
+     */
+    sendConversationMessageRequest: SendConversationMessageRequest;
+}
+
+export interface SetDiscordRoleLimitOperationRequest {
+    /**
+     * Your token name
+     */
+    name: string;
+    /**
+     * Discord role ID from getDiscordRoles
+     */
+    roleId: string;
+    /**
+     * 
+     */
+    setDiscordRoleLimitRequest: SetDiscordRoleLimitRequest;
+}
+
+export interface UnblockConversationParticipantRequest {
+    /**
+     * Conversation ID
+     */
+    id: number;
+}
+
+export interface UnlikeCommentRequest {
+    /**
+     * Comment ID
+     */
+    id: number;
+}
+
+export interface UnlikePostRequest {
+    /**
+     * Post ID
+     */
+    id: number;
+}
+
+export interface UpdateNotificationSettingsRequest {
+    /**
+     * 
+     */
+    requestBody: { [key: string]: UpdateNotificationSettingsRequestValue; };
+}
+
+export interface UpdateOwnTokenRequest {
+    /**
+     * Use dashes or %20 for spaces
+     */
+    name: string;
+    /**
+     * 
+     */
+    tokenPageUpdate: TokenPageUpdate;
+}
+
+export interface UploadTokenImageRequest {
+    /**
+     * Token name. Use %20 or a dash for each space.
+     */
+    name: string;
+    /**
+     * 
+     */
+    purpose: UploadTokenImagePurposeEnum;
+    /**
+     * Up to 4 MB. JPEG, PNG or WebP for all images, also BMP for logos and covers. Minimum width and height in pixels: logo 200 x 200, cover 1170 x 260, post 50 x 50.
+     */
+    file: Blob;
+}
+
 export interface WithdrawOperationRequest {
     /**
      * 
@@ -403,6 +1882,280 @@ export interface WithdrawOperationRequest {
  * 
  */
 export class MintMeApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for acceptBountyApplicant without sending the request
+     */
+    async acceptBountyApplicantRequestOpts(requestParameters: AcceptBountyApplicantRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling acceptBountyApplicant().'
+            );
+        }
+
+        if (requestParameters['personId'] == null) {
+            throw new runtime.RequiredError(
+                'personId',
+                'Required parameter "personId" was null or undefined when calling acceptBountyApplicant().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/bounties/{id}/applicants/{personId}/accept`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{personId}', encodeURIComponent(String(requestParameters['personId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Accept an applicant without paying
+     */
+    async acceptBountyApplicantRaw(requestParameters: AcceptBountyApplicantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.acceptBountyApplicantRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Accept an applicant without paying
+     */
+    async acceptBountyApplicant(requestParameters: AcceptBountyApplicantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.acceptBountyApplicantRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for addPostComment without sending the request
+     */
+    async addPostCommentRequestOpts(requestParameters: AddPostCommentRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling addPostComment().'
+            );
+        }
+
+        if (requestParameters['commentInput'] == null) {
+            throw new runtime.RequiredError(
+                'commentInput',
+                'Required parameter "commentInput" was null or undefined when calling addPostComment().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/posts/{id}/comments`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommentInputToJSON(requestParameters['commentInput']),
+        };
+    }
+
+    /**
+     * The site\'s minimum token balance, daily comment limit and rewards apply. Mention people by nickname to notify them.
+     * Write a comment or reply with an @mention
+     */
+    async addPostCommentRaw(requestParameters: AddPostCommentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostComment>> {
+        const requestOptions = await this.addPostCommentRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PostCommentFromJSON(jsonValue));
+    }
+
+    /**
+     * The site\'s minimum token balance, daily comment limit and rewards apply. Mention people by nickname to notify them.
+     * Write a comment or reply with an @mention
+     */
+    async addPostComment(requestParameters: AddPostCommentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostComment> {
+        const response = await this.addPostCommentRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for blockConversationParticipant without sending the request
+     */
+    async blockConversationParticipantRequestOpts(requestParameters: BlockConversationParticipantRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling blockConversationParticipant().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/conversations/{id}/block`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Block the other person in this conversation
+     */
+    async blockConversationParticipantRaw(requestParameters: BlockConversationParticipantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.blockConversationParticipantRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Block the other person in this conversation
+     */
+    async blockConversationParticipant(requestParameters: BlockConversationParticipantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.blockConversationParticipantRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for buyTokenPromotion without sending the request
+     */
+    async buyTokenPromotionRequestOpts(requestParameters: BuyTokenPromotionOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling buyTokenPromotion().'
+            );
+        }
+
+        if (requestParameters['buyTokenPromotionRequest'] == null) {
+            throw new runtime.RequiredError(
+                'buyTokenPromotionRequest',
+                'Required parameter "buyTokenPromotionRequest" was null or undefined when calling buyTokenPromotion().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/promotion`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BuyTokenPromotionRequestToJSON(requestParameters['buyTokenPromotionRequest']),
+        };
+    }
+
+    /**
+     * Use either kind of API key, not a visitor sign-in token. You pay the current price once. You cannot extend a running promotion.
+     * Pay for a promotion from your balance
+     */
+    async buyTokenPromotionRaw(requestParameters: BuyTokenPromotionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BuyTokenPromotion201Response>> {
+        const requestOptions = await this.buyTokenPromotionRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BuyTokenPromotion201ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Use either kind of API key, not a visitor sign-in token. You pay the current price once. You cannot extend a running promotion.
+     * Pay for a promotion from your balance
+     */
+    async buyTokenPromotion(requestParameters: BuyTokenPromotionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BuyTokenPromotion201Response> {
+        const response = await this.buyTokenPromotionRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for cancelBatchOrders without sending the request
@@ -450,19 +2203,21 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
+     * Wait at least 1 second between requests to place or cancel orders, even when switching between the two. A batch of up to 5 orders counts as one request. If you send a request too soon, the API returns 403 with errorCode TOO_MANY_REQUESTS. Wait 1 second and try again.
      * Remove multiple orders in batch
      */
-    async cancelBatchOrdersRaw(requestParameters: CancelBatchOrdersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<CancelledOrder>>> {
+    async cancelBatchOrdersRaw(requestParameters: CancelBatchOrdersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<BatchCancelResult>>> {
         const requestOptions = await this.cancelBatchOrdersRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(CancelledOrderFromJSON));
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(BatchCancelResultFromJSON));
     }
 
     /**
+     * Wait at least 1 second between requests to place or cancel orders, even when switching between the two. A batch of up to 5 orders counts as one request. If you send a request too soon, the API returns 403 with errorCode TOO_MANY_REQUESTS. Wait 1 second and try again.
      * Remove multiple orders in batch
      */
-    async cancelBatchOrders(requestParameters: CancelBatchOrdersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<CancelledOrder>> {
+    async cancelBatchOrders(requestParameters: CancelBatchOrdersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<BatchCancelResult>> {
         const response = await this.cancelBatchOrdersRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -533,6 +2288,7 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
+     * Wait at least 1 second between requests to place or cancel orders, even when switching between the two. A batch of up to 5 orders counts as one request. If you send a request too soon, the API returns 403 with errorCode TOO_MANY_REQUESTS. Wait 1 second and try again.
      * Remove order of specific market
      */
     async cancelOrderRaw(requestParameters: CancelOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CancelledOrder>> {
@@ -543,11 +2299,2285 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
+     * Wait at least 1 second between requests to place or cancel orders, even when switching between the two. A batch of up to 5 orders counts as one request. If you send a request too soon, the API returns 403 with errorCode TOO_MANY_REQUESTS. Wait 1 second and try again.
      * Remove order of specific market
      */
     async cancelOrder(requestParameters: CancelOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CancelledOrder> {
         const response = await this.cancelOrderRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for cancelRewardLink without sending the request
+     */
+    async cancelRewardLinkRequestOpts(requestParameters: CancelRewardLinkRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling cancelRewardLink().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/reward-links/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Example: DELETE /dev/api/v2/auth/user/reward-links/17. The tokens go back to your available balance and the link stops working. Repeating the request is safe: it never returns the tokens twice and gives the same answer. While the token is blocked, nothing can be taken back.
+     * Take back the tokens of an unclaimed reward
+     */
+    async cancelRewardLinkRaw(requestParameters: CancelRewardLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RewardLink>> {
+        const requestOptions = await this.cancelRewardLinkRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RewardLinkFromJSON(jsonValue));
+    }
+
+    /**
+     * Example: DELETE /dev/api/v2/auth/user/reward-links/17. The tokens go back to your available balance and the link stops working. Repeating the request is safe: it never returns the tokens twice and gives the same answer. While the token is blocked, nothing can be taken back.
+     * Take back the tokens of an unclaimed reward
+     */
+    async cancelRewardLink(requestParameters: CancelRewardLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RewardLink> {
+        const response = await this.cancelRewardLinkRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for confirmTokenWebsite without sending the request
+     */
+    async confirmTokenWebsiteRequestOpts(requestParameters: ConfirmTokenWebsiteOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling confirmTokenWebsite().'
+            );
+        }
+
+        if (requestParameters['confirmTokenWebsiteRequest'] == null) {
+            throw new runtime.RequiredError(
+                'confirmTokenWebsiteRequest',
+                'Required parameter "confirmTokenWebsiteRequest" was null or undefined when calling confirmTokenWebsite().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/website-confirmation`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ConfirmTokenWebsiteRequestToJSON(requestParameters['confirmTokenWebsiteRequest']),
+        };
+    }
+
+    /**
+     * Check the file and save your website
+     */
+    async confirmTokenWebsiteRaw(requestParameters: ConfirmTokenWebsiteOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmTokenWebsite200Response>> {
+        const requestOptions = await this.confirmTokenWebsiteRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ConfirmTokenWebsite200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Check the file and save your website
+     */
+    async confirmTokenWebsite(requestParameters: ConfirmTokenWebsiteOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmTokenWebsite200Response> {
+        const response = await this.confirmTokenWebsiteRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createAirdrop without sending the request
+     */
+    async createAirdropRequestOpts(requestParameters: CreateAirdropOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling createAirdrop().'
+            );
+        }
+
+        if (requestParameters['createAirdropRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createAirdropRequest',
+                'Required parameter "createAirdropRequest" was null or undefined when calling createAirdrop().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/airdrop`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateAirdropRequestToJSON(requestParameters['createAirdropRequest']),
+        };
+    }
+
+    /**
+     * Either kind of API key works. Allow at least 0.0001 tokens per person and keep another half reward available for referrals. The site returns unused tokens when the airdrop ends.
+     * Start an airdrop for your token
+     */
+    async createAirdropRaw(requestParameters: CreateAirdropOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Airdrop>> {
+        const requestOptions = await this.createAirdropRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AirdropFromJSON(jsonValue));
+    }
+
+    /**
+     * Either kind of API key works. Allow at least 0.0001 tokens per person and keep another half reward available for referrals. The site returns unused tokens when the airdrop ends.
+     * Start an airdrop for your token
+     */
+    async createAirdrop(requestParameters: CreateAirdropOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Airdrop> {
+        const response = await this.createAirdropRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createBounty without sending the request
+     */
+    async createBountyRequestOpts(requestParameters: CreateBountyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling createBounty().'
+            );
+        }
+
+        if (requestParameters['bountyFields'] == null) {
+            throw new runtime.RequiredError(
+                'bountyFields',
+                'Required parameter "bountyFields" was null or undefined when calling createBounty().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/bounties`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BountyFieldsToJSON(requestParameters['bountyFields']),
+        };
+    }
+
+    /**
+     * Reserves the price times the number of people. Share the returned URL so people can apply on the website. Both kinds of API key work.
+     * Offer tokens for a task
+     */
+    async createBountyRaw(requestParameters: CreateBountyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Bounty>> {
+        const requestOptions = await this.createBountyRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BountyFromJSON(jsonValue));
+    }
+
+    /**
+     * Reserves the price times the number of people. Share the returned URL so people can apply on the website. Both kinds of API key work.
+     * Offer tokens for a task
+     */
+    async createBounty(requestParameters: CreateBountyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Bounty> {
+        const response = await this.createBountyRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createContest without sending the request
+     */
+    async createContestRequestOpts(requestParameters: CreateContestOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling createContest().'
+            );
+        }
+
+        if (requestParameters['createContestRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createContestRequest',
+                'Required parameter "createContestRequest" was null or undefined when calling createContest().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/contests`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateContestRequestToJSON(requestParameters['createContestRequest']),
+        };
+    }
+
+    /**
+     * The full prize pool is reserved now. Supply at least one place or participation prize. Use positive token amounts with up to four decimal places. People enter and give hearts on the website.
+     * Start or schedule a video contest for your token
+     */
+    async createContestRaw(requestParameters: CreateContestOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContestDetails>> {
+        const requestOptions = await this.createContestRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ContestDetailsFromJSON(jsonValue));
+    }
+
+    /**
+     * The full prize pool is reserved now. Supply at least one place or participation prize. Use positive token amounts with up to four decimal places. People enter and give hearts on the website.
+     * Start or schedule a video contest for your token
+     */
+    async createContest(requestParameters: CreateContestOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContestDetails> {
+        const response = await this.createContestRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createProduct without sending the request
+     */
+    async createProductRequestOpts(requestParameters: CreateProductRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling createProduct().'
+            );
+        }
+
+        if (requestParameters['shopFields'] == null) {
+            throw new runtime.RequiredError(
+                'shopFields',
+                'Required parameter "shopFields" was null or undefined when calling createProduct().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/products`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ShopFieldsToJSON(requestParameters['shopFields']),
+        };
+    }
+
+    /**
+     * Share the returned URL with buyers. They pay on the website. Both kinds of API key work.
+     * Add a product to your token shop
+     */
+    async createProductRaw(requestParameters: CreateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ShopProduct>> {
+        const requestOptions = await this.createProductRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ShopProductFromJSON(jsonValue));
+    }
+
+    /**
+     * Share the returned URL with buyers. They pay on the website. Both kinds of API key work.
+     * Add a product to your token shop
+     */
+    async createProduct(requestParameters: CreateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ShopProduct> {
+        const response = await this.createProductRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createRewardLink without sending the request
+     */
+    async createRewardLinkRequestOpts(requestParameters: CreateRewardLinkOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['createRewardLinkRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createRewardLinkRequest',
+                'Required parameter "createRewardLinkRequest" was null or undefined when calling createRewardLink().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/reward-links`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateRewardLinkRequestToJSON(requestParameters['createRewardLinkRequest']),
+        };
+    }
+
+    /**
+     * Each POST without a reference reserves a new reward. To retry safely after a lost reply, send a unique reference from the start and reuse it. On 503, use GET if an id is returned. Otherwise retry with the same reference. Share only active links.
+     * Reserve your tokens for the first person to claim a link
+     */
+    async createRewardLinkRaw(requestParameters: CreateRewardLinkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RewardLink>> {
+        const requestOptions = await this.createRewardLinkRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RewardLinkFromJSON(jsonValue));
+    }
+
+    /**
+     * Each POST without a reference reserves a new reward. To retry safely after a lost reply, send a unique reference from the start and reuse it. On 503, use GET if an id is returned. Otherwise retry with the same reference. Share only active links.
+     * Reserve your tokens for the first person to claim a link
+     */
+    async createRewardLink(requestParameters: CreateRewardLinkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RewardLink> {
+        const response = await this.createRewardLinkRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createSignupBonus without sending the request
+     */
+    async createSignupBonusRequestOpts(requestParameters: CreateSignupBonusOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling createSignupBonus().'
+            );
+        }
+
+        if (requestParameters['createSignupBonusRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createSignupBonusRequest',
+                'Required parameter "createSignupBonusRequest" was null or undefined when calling createSignupBonus().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/signup-bonus`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateSignupBonusRequestToJSON(requestParameters['createSignupBonusRequest']),
+        };
+    }
+
+    /**
+     * One link per token. Each new account gets an equal share after verification. The share is rounded down to four decimal places and must be at least 0.0001. Only the sum of those shares is reserved. If you later deploy as a Liquidity Token, you pay for the tokens you gave away. Both kinds of API key work.
+     * Give people tokens when they sign up through your link
+     */
+    async createSignupBonusRaw(requestParameters: CreateSignupBonusOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SignupBonus>> {
+        const requestOptions = await this.createSignupBonusRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SignupBonusFromJSON(jsonValue));
+    }
+
+    /**
+     * One link per token. Each new account gets an equal share after verification. The share is rounded down to four decimal places and must be at least 0.0001. Only the sum of those shares is reserved. If you later deploy as a Liquidity Token, you pay for the tokens you gave away. Both kinds of API key work.
+     * Give people tokens when they sign up through your link
+     */
+    async createSignupBonus(requestParameters: CreateSignupBonusOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SignupBonus> {
+        const response = await this.createSignupBonusRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createToken without sending the request
+     */
+    async createTokenRequestOpts(requestParameters: CreateTokenOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['createTokenRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createTokenRequest',
+                'Required parameter "createTokenRequest" was null or undefined when calling createToken().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateTokenRequestToJSON(requestParameters['createTokenRequest']),
+        };
+    }
+
+    /**
+     * Creates a token of your account, free of charge, with its own page. It works like the token form on the site and has the same rules.<br>The description also becomes the first post of the token, shortened to 1,000 characters if needed. It does not count towards your daily posts. List, edit or delete it with the User Posts endpoints. Changing the description later does not change the post.<br>The token is not on a blockchain yet. Use GET and POST /dev/api/v2/auth/user/tokens/{name}/deployment or the token page to launch it. Its market opens for API trading after deployment.<br>The number of tokens of one account is limited, like on the site.
+     * Create your own token
+     */
+    async createTokenRaw(requestParameters: CreateTokenOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreatedToken>> {
+        const requestOptions = await this.createTokenRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreatedTokenFromJSON(jsonValue));
+    }
+
+    /**
+     * Creates a token of your account, free of charge, with its own page. It works like the token form on the site and has the same rules.<br>The description also becomes the first post of the token, shortened to 1,000 characters if needed. It does not count towards your daily posts. List, edit or delete it with the User Posts endpoints. Changing the description later does not change the post.<br>The token is not on a blockchain yet. Use GET and POST /dev/api/v2/auth/user/tokens/{name}/deployment or the token page to launch it. Its market opens for API trading after deployment.<br>The number of tokens of one account is limited, like on the site.
+     * Create your own token
+     */
+    async createToken(requestParameters: CreateTokenOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreatedToken> {
+        const response = await this.createTokenRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createTokenPost without sending the request
+     */
+    async createTokenPostRequestOpts(requestParameters: CreateTokenPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling createTokenPost().'
+            );
+        }
+
+        if (requestParameters['tokenPostFields'] == null) {
+            throw new runtime.RequiredError(
+                'tokenPostFields',
+                'Required parameter "tokenPostFields" was null or undefined when calling createTokenPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/posts`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TokenPostFieldsToJSON(requestParameters['tokenPostFields']),
+        };
+    }
+
+    /**
+     * Omit settings for a public post without rewards. The daily limit is shared with the website. A low balance does not prevent publication: check warning in the response.
+     * Publish a post on your token page
+     */
+    async createTokenPostRaw(requestParameters: CreateTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TokenPost>> {
+        const requestOptions = await this.createTokenPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TokenPostFromJSON(jsonValue));
+    }
+
+    /**
+     * Omit settings for a public post without rewards. The daily limit is shared with the website. A low balance does not prevent publication: check warning in the response.
+     * Publish a post on your token page
+     */
+    async createTokenPost(requestParameters: CreateTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TokenPost> {
+        const response = await this.createTokenPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createTokenVote without sending the request
+     */
+    async createTokenVoteRequestOpts(requestParameters: CreateTokenVoteRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling createTokenVote().'
+            );
+        }
+
+        if (requestParameters['title'] == null) {
+            throw new runtime.RequiredError(
+                'title',
+                'Required parameter "title" was null or undefined when calling createTokenVote().'
+            );
+        }
+
+        if (requestParameters['description'] == null) {
+            throw new runtime.RequiredError(
+                'description',
+                'Required parameter "description" was null or undefined when calling createTokenVote().'
+            );
+        }
+
+        if (requestParameters['endDate'] == null) {
+            throw new runtime.RequiredError(
+                'endDate',
+                'Required parameter "endDate" was null or undefined when calling createTokenVote().'
+            );
+        }
+
+        if (requestParameters['options0Title'] == null) {
+            throw new runtime.RequiredError(
+                'options0Title',
+                'Required parameter "options0Title" was null or undefined when calling createTokenVote().'
+            );
+        }
+
+        if (requestParameters['options1Title'] == null) {
+            throw new runtime.RequiredError(
+                'options1Title',
+                'Required parameter "options1Title" was null or undefined when calling createTokenVote().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+        const consumes: runtime.Consume[] = [
+            { contentType: 'multipart/form-data' },
+            { contentType: 'application/json' },
+        ];
+        const canConsumeForm = runtime.canConsumeForm(consumes);
+
+        let formParams: { append(param: string, value: any): any };
+        if (canConsumeForm) {
+            formParams = new FormData();
+        } else {
+            formParams = new URLSearchParams();
+        }
+
+        if (requestParameters['title'] != null) {
+            formParams.append('title', requestParameters['title'] as any);
+        }
+
+        if (requestParameters['description'] != null) {
+            formParams.append('description', requestParameters['description'] as any);
+        }
+
+        if (requestParameters['endDate'] != null) {
+            formParams.append('endDate', runtime.serializeDateTime(requestParameters['endDate'] as any));
+        }
+
+        if (requestParameters['options0Title'] != null) {
+            formParams.append('options[0][title]', requestParameters['options0Title'] as any);
+        }
+
+        if (requestParameters['options0Image'] != null) {
+            formParams.append('options[0][image]', requestParameters['options0Image'] as any);
+        }
+
+        if (requestParameters['options1Title'] != null) {
+            formParams.append('options[1][title]', requestParameters['options1Title'] as any);
+        }
+
+        if (requestParameters['options1Image'] != null) {
+            formParams.append('options[1][image]', requestParameters['options1Image'] as any);
+        }
+
+        if (requestParameters['options2Title'] != null) {
+            formParams.append('options[2][title]', requestParameters['options2Title'] as any);
+        }
+
+        if (requestParameters['options2Image'] != null) {
+            formParams.append('options[2][image]', requestParameters['options2Image'] as any);
+        }
+
+        if (requestParameters['options3Title'] != null) {
+            formParams.append('options[3][title]', requestParameters['options3Title'] as any);
+        }
+
+        if (requestParameters['options3Image'] != null) {
+            formParams.append('options[3][image]', requestParameters['options3Image'] as any);
+        }
+
+        if (requestParameters['options4Title'] != null) {
+            formParams.append('options[4][title]', requestParameters['options4Title'] as any);
+        }
+
+        if (requestParameters['options4Image'] != null) {
+            formParams.append('options[4][image]', requestParameters['options4Image'] as any);
+        }
+
+        if (requestParameters['options5Title'] != null) {
+            formParams.append('options[5][title]', requestParameters['options5Title'] as any);
+        }
+
+        if (requestParameters['options5Image'] != null) {
+            formParams.append('options[5][image]', requestParameters['options5Image'] as any);
+        }
+
+        if (requestParameters['options6Title'] != null) {
+            formParams.append('options[6][title]', requestParameters['options6Title'] as any);
+        }
+
+        if (requestParameters['options6Image'] != null) {
+            formParams.append('options[6][image]', requestParameters['options6Image'] as any);
+        }
+
+        if (requestParameters['options7Title'] != null) {
+            formParams.append('options[7][title]', requestParameters['options7Title'] as any);
+        }
+
+        if (requestParameters['options7Image'] != null) {
+            formParams.append('options[7][image]', requestParameters['options7Image'] as any);
+        }
+
+        if (requestParameters['options8Title'] != null) {
+            formParams.append('options[8][title]', requestParameters['options8Title'] as any);
+        }
+
+        if (requestParameters['options8Image'] != null) {
+            formParams.append('options[8][image]', requestParameters['options8Image'] as any);
+        }
+
+        if (requestParameters['options9Title'] != null) {
+            formParams.append('options[9][title]', requestParameters['options9Title'] as any);
+        }
+
+        if (requestParameters['options9Image'] != null) {
+            formParams.append('options[9][image]', requestParameters['options9Image'] as any);
+        }
+
+        if (requestParameters['options10Title'] != null) {
+            formParams.append('options[10][title]', requestParameters['options10Title'] as any);
+        }
+
+        if (requestParameters['options10Image'] != null) {
+            formParams.append('options[10][image]', requestParameters['options10Image'] as any);
+        }
+
+        if (requestParameters['options11Title'] != null) {
+            formParams.append('options[11][title]', requestParameters['options11Title'] as any);
+        }
+
+        if (requestParameters['options11Image'] != null) {
+            formParams.append('options[11][image]', requestParameters['options11Image'] as any);
+        }
+
+        if (requestParameters['options12Title'] != null) {
+            formParams.append('options[12][title]', requestParameters['options12Title'] as any);
+        }
+
+        if (requestParameters['options12Image'] != null) {
+            formParams.append('options[12][image]', requestParameters['options12Image'] as any);
+        }
+
+        if (requestParameters['options13Title'] != null) {
+            formParams.append('options[13][title]', requestParameters['options13Title'] as any);
+        }
+
+        if (requestParameters['options13Image'] != null) {
+            formParams.append('options[13][image]', requestParameters['options13Image'] as any);
+        }
+
+        if (requestParameters['options14Title'] != null) {
+            formParams.append('options[14][title]', requestParameters['options14Title'] as any);
+        }
+
+        if (requestParameters['options14Image'] != null) {
+            formParams.append('options[14][image]', requestParameters['options14Image'] as any);
+        }
+
+        if (requestParameters['options15Title'] != null) {
+            formParams.append('options[15][title]', requestParameters['options15Title'] as any);
+        }
+
+        if (requestParameters['options15Image'] != null) {
+            formParams.append('options[15][image]', requestParameters['options15Image'] as any);
+        }
+
+        if (requestParameters['options16Title'] != null) {
+            formParams.append('options[16][title]', requestParameters['options16Title'] as any);
+        }
+
+        if (requestParameters['options16Image'] != null) {
+            formParams.append('options[16][image]', requestParameters['options16Image'] as any);
+        }
+
+        if (requestParameters['options17Title'] != null) {
+            formParams.append('options[17][title]', requestParameters['options17Title'] as any);
+        }
+
+        if (requestParameters['options17Image'] != null) {
+            formParams.append('options[17][image]', requestParameters['options17Image'] as any);
+        }
+
+        if (requestParameters['options18Title'] != null) {
+            formParams.append('options[18][title]', requestParameters['options18Title'] as any);
+        }
+
+        if (requestParameters['options18Image'] != null) {
+            formParams.append('options[18][image]', requestParameters['options18Image'] as any);
+        }
+
+        if (requestParameters['options19Title'] != null) {
+            formParams.append('options[19][title]', requestParameters['options19Title'] as any);
+        }
+
+        if (requestParameters['options19Image'] != null) {
+            formParams.append('options[19][image]', requestParameters['options19Image'] as any);
+        }
+
+        if (requestParameters['options20Title'] != null) {
+            formParams.append('options[20][title]', requestParameters['options20Title'] as any);
+        }
+
+        if (requestParameters['options20Image'] != null) {
+            formParams.append('options[20][image]', requestParameters['options20Image'] as any);
+        }
+
+        if (requestParameters['options21Title'] != null) {
+            formParams.append('options[21][title]', requestParameters['options21Title'] as any);
+        }
+
+        if (requestParameters['options21Image'] != null) {
+            formParams.append('options[21][image]', requestParameters['options21Image'] as any);
+        }
+
+        if (requestParameters['options22Title'] != null) {
+            formParams.append('options[22][title]', requestParameters['options22Title'] as any);
+        }
+
+        if (requestParameters['options22Image'] != null) {
+            formParams.append('options[22][image]', requestParameters['options22Image'] as any);
+        }
+
+        if (requestParameters['options23Title'] != null) {
+            formParams.append('options[23][title]', requestParameters['options23Title'] as any);
+        }
+
+        if (requestParameters['options23Image'] != null) {
+            formParams.append('options[23][image]', requestParameters['options23Image'] as any);
+        }
+
+        if (requestParameters['options24Title'] != null) {
+            formParams.append('options[24][title]', requestParameters['options24Title'] as any);
+        }
+
+        if (requestParameters['options24Image'] != null) {
+            formParams.append('options[24][image]', requestParameters['options24Image'] as any);
+        }
+
+        if (requestParameters['options25Title'] != null) {
+            formParams.append('options[25][title]', requestParameters['options25Title'] as any);
+        }
+
+        if (requestParameters['options25Image'] != null) {
+            formParams.append('options[25][image]', requestParameters['options25Image'] as any);
+        }
+
+        if (requestParameters['options26Title'] != null) {
+            formParams.append('options[26][title]', requestParameters['options26Title'] as any);
+        }
+
+        if (requestParameters['options26Image'] != null) {
+            formParams.append('options[26][image]', requestParameters['options26Image'] as any);
+        }
+
+        if (requestParameters['options27Title'] != null) {
+            formParams.append('options[27][title]', requestParameters['options27Title'] as any);
+        }
+
+        if (requestParameters['options27Image'] != null) {
+            formParams.append('options[27][image]', requestParameters['options27Image'] as any);
+        }
+
+        if (requestParameters['options28Title'] != null) {
+            formParams.append('options[28][title]', requestParameters['options28Title'] as any);
+        }
+
+        if (requestParameters['options28Image'] != null) {
+            formParams.append('options[28][image]', requestParameters['options28Image'] as any);
+        }
+
+        if (requestParameters['options29Title'] != null) {
+            formParams.append('options[29][title]', requestParameters['options29Title'] as any);
+        }
+
+        if (requestParameters['options29Image'] != null) {
+            formParams.append('options[29][image]', requestParameters['options29Image'] as any);
+        }
+
+        if (requestParameters['options30Title'] != null) {
+            formParams.append('options[30][title]', requestParameters['options30Title'] as any);
+        }
+
+        if (requestParameters['options30Image'] != null) {
+            formParams.append('options[30][image]', requestParameters['options30Image'] as any);
+        }
+
+        if (requestParameters['options31Title'] != null) {
+            formParams.append('options[31][title]', requestParameters['options31Title'] as any);
+        }
+
+        if (requestParameters['options31Image'] != null) {
+            formParams.append('options[31][image]', requestParameters['options31Image'] as any);
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/votes`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: formParams,
+        };
+    }
+
+    /**
+     * Holders vote on the website. Votes count towards the same daily limit as on the site. Use JSON without images or multipart form fields such as options[0][title] and options[0][image] for each answer. Images are optional JPEG, PNG, WebP or BMP files, at least 200 by 200 pixels and at most 4 MB each.
+     * Ask your token holders a question
+     */
+    async createTokenVoteRaw(requestParameters: CreateTokenVoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TokenVote>> {
+        const requestOptions = await this.createTokenVoteRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TokenVoteFromJSON(jsonValue));
+    }
+
+    /**
+     * Holders vote on the website. Votes count towards the same daily limit as on the site. Use JSON without images or multipart form fields such as options[0][title] and options[0][image] for each answer. Images are optional JPEG, PNG, WebP or BMP files, at least 200 by 200 pixels and at most 4 MB each.
+     * Ask your token holders a question
+     */
+    async createTokenVote(requestParameters: CreateTokenVoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TokenVote> {
+        const response = await this.createTokenVoteRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createWebhook without sending the request
+     */
+    async createWebhookRequestOpts(requestParameters: CreateWebhookOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['createWebhookRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createWebhookRequest',
+                'Required parameter "createWebhookRequest" was null or undefined when calling createWebhook().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/webhooks`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateWebhookRequestToJSON(requestParameters['createWebhookRequest']),
+        };
+    }
+
+    /**
+     * MintMe sends a POST request with a JSON body to your address when a chosen event happens.<br>Body: id, type, timestamp and data. data.token has the name and the page address of the token, the rest depends on the type:<br>post.created: post (id, title, url, holdersOnly, content)<br>post.commented: post (id, title, url, holdersOnly), comment (id, url, author, content)<br>donation: donation (id, amount, currency, donor)<br>airdrop.created: airdrop (id, url, amount, participants, reward, endsAt)<br>airdrop.ended: the same and claimedAmount<br>token.deployed: deploy (network, address, txHash)<br>When holdersOnly is true, content is null.<br>Requests are signed as described on standardwebhooks.com: check the headers webhook-id, webhook-timestamp and webhook-signature with the secret returned here. Its libraries for many languages do it for you.<br>Answer with any 2xx status within 5 seconds. Otherwise we try again after 5 seconds, 5 minutes, 30 minutes, 2 hours and 5 hours. One event can arrive more than once, always with the same webhook-id. After 100 failed attempts in a row the webhook is switched off.
+     * Create a webhook for a token you own
+     */
+    async createWebhookRaw(requestParameters: CreateWebhookOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateWebhook201Response>> {
+        const requestOptions = await this.createWebhookRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateWebhook201ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * MintMe sends a POST request with a JSON body to your address when a chosen event happens.<br>Body: id, type, timestamp and data. data.token has the name and the page address of the token, the rest depends on the type:<br>post.created: post (id, title, url, holdersOnly, content)<br>post.commented: post (id, title, url, holdersOnly), comment (id, url, author, content)<br>donation: donation (id, amount, currency, donor)<br>airdrop.created: airdrop (id, url, amount, participants, reward, endsAt)<br>airdrop.ended: the same and claimedAmount<br>token.deployed: deploy (network, address, txHash)<br>When holdersOnly is true, content is null.<br>Requests are signed as described on standardwebhooks.com: check the headers webhook-id, webhook-timestamp and webhook-signature with the secret returned here. Its libraries for many languages do it for you.<br>Answer with any 2xx status within 5 seconds. Otherwise we try again after 5 seconds, 5 minutes, 30 minutes, 2 hours and 5 hours. One event can arrive more than once, always with the same webhook-id. After 100 failed attempts in a row the webhook is switched off.
+     * Create a webhook for a token you own
+     */
+    async createWebhook(requestParameters: CreateWebhookOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateWebhook201Response> {
+        const response = await this.createWebhookRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for deleteBounty without sending the request
+     */
+    async deleteBountyRequestOpts(requestParameters: DeleteBountyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling deleteBounty().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/bounties/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Delete a bounty and recover the unused tokens
+     */
+    async deleteBountyRaw(requestParameters: DeleteBountyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteBountyRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Delete a bounty and recover the unused tokens
+     */
+    async deleteBounty(requestParameters: DeleteBountyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteBountyRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for deletePostComment without sending the request
+     */
+    async deletePostCommentRequestOpts(requestParameters: DeletePostCommentRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling deletePostComment().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/comments/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Delete your comment or any comment under your post
+     */
+    async deletePostCommentRaw(requestParameters: DeletePostCommentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deletePostCommentRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Delete your comment or any comment under your post
+     */
+    async deletePostComment(requestParameters: DeletePostCommentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deletePostCommentRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for deleteProduct without sending the request
+     */
+    async deleteProductRequestOpts(requestParameters: DeleteProductRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling deleteProduct().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/products/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Remove a product from your shop
+     */
+    async deleteProductRaw(requestParameters: DeleteProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteProductRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Remove a product from your shop
+     */
+    async deleteProduct(requestParameters: DeleteProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteProductRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for deleteSignupBonus without sending the request
+     */
+    async deleteSignupBonusRequestOpts(requestParameters: DeleteSignupBonusRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling deleteSignupBonus().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/signup-bonus`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Stop giving out the sign-up bonus and get the unused tokens back
+     */
+    async deleteSignupBonusRaw(requestParameters: DeleteSignupBonusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteSignupBonusRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Stop giving out the sign-up bonus and get the unused tokens back
+     */
+    async deleteSignupBonus(requestParameters: DeleteSignupBonusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteSignupBonusRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for deleteTokenInitialOrders without sending the request
+     */
+    async deleteTokenInitialOrdersRequestOpts(requestParameters: DeleteTokenInitialOrdersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling deleteTokenInitialOrders().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['market'] != null) {
+            queryParameters['market'] = requestParameters['market'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/initial-orders`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Cancel the remaining initial sell offers
+     */
+    async deleteTokenInitialOrdersRaw(requestParameters: DeleteTokenInitialOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteTokenInitialOrdersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Cancel the remaining initial sell offers
+     */
+    async deleteTokenInitialOrders(requestParameters: DeleteTokenInitialOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteTokenInitialOrdersRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for deleteTokenPost without sending the request
+     */
+    async deleteTokenPostRequestOpts(requestParameters: DeleteTokenPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling deleteTokenPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/posts/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Delete one of your posts and its comments
+     */
+    async deleteTokenPostRaw(requestParameters: DeleteTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteTokenPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Delete one of your posts and its comments
+     */
+    async deleteTokenPost(requestParameters: DeleteTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteTokenPostRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for deleteTokenVote without sending the request
+     */
+    async deleteTokenVoteRequestOpts(requestParameters: DeleteTokenVoteRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling deleteTokenVote().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/votes/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Delete a vote on your token
+     */
+    async deleteTokenVoteRaw(requestParameters: DeleteTokenVoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteTokenVoteRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Delete a vote on your token
+     */
+    async deleteTokenVote(requestParameters: DeleteTokenVoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteTokenVoteRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for deleteWebhook without sending the request
+     */
+    async deleteWebhookRequestOpts(requestParameters: DeleteWebhookRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling deleteWebhook().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/webhooks/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Delete a webhook
+     */
+    async deleteWebhookRaw(requestParameters: DeleteWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteWebhookRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Delete a webhook
+     */
+    async deleteWebhook(requestParameters: DeleteWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteWebhookRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for deliverProductOrder without sending the request
+     */
+    async deliverProductOrderRequestOpts(requestParameters: DeliverProductOrderRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling deliverProductOrder().'
+            );
+        }
+
+        if (requestParameters['orderId'] == null) {
+            throw new runtime.RequiredError(
+                'orderId',
+                'Required parameter "orderId" was null or undefined when calling deliverProductOrder().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/products/{id}/orders/{orderId}/deliver`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{orderId}', encodeURIComponent(String(requestParameters['orderId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Mark an order as delivered and notify the buyer
+     */
+    async deliverProductOrderRaw(requestParameters: DeliverProductOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ShopOrder>> {
+        const requestOptions = await this.deliverProductOrderRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ShopOrderFromJSON(jsonValue));
+    }
+
+    /**
+     * Mark an order as delivered and notify the buyer
+     */
+    async deliverProductOrder(requestParameters: DeliverProductOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ShopOrder> {
+        const response = await this.deliverProductOrderRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for deployToken without sending the request
+     */
+    async deployTokenRequestOpts(requestParameters: DeployTokenOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling deployToken().'
+            );
+        }
+
+        if (requestParameters['deployTokenRequest'] == null) {
+            throw new runtime.RequiredError(
+                'deployTokenRequest',
+                'Required parameter "deployTokenRequest" was null or undefined when calling deployToken().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/deployment`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: DeployTokenRequestToJSON(requestParameters['deployTokenRequest']),
+        };
+    }
+
+    /**
+     * Choose a blockchain and market from GET deployment. Liquidity Tokens use the blockchain\'s own market. They and Solana tokens must release 100% immediately. Use the site for wallet payments, additional blockchains or purchases at launch.
+     * Launch your token from your balance or by mining
+     */
+    async deployTokenRaw(requestParameters: DeployTokenOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeployToken202Response>> {
+        const requestOptions = await this.deployTokenRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DeployToken202ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Choose a blockchain and market from GET deployment. Liquidity Tokens use the blockchain\'s own market. They and Solana tokens must release 100% immediately. Use the site for wallet payments, additional blockchains or purchases at launch.
+     * Launch your token from your balance or by mining
+     */
+    async deployToken(requestParameters: DeployTokenOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeployToken202Response> {
+        const response = await this.deployTokenRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for editBounty without sending the request
+     */
+    async editBountyRequestOpts(requestParameters: EditBountyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling editBounty().'
+            );
+        }
+
+        if (requestParameters['bountyFields'] == null) {
+            throw new runtime.RequiredError(
+                'bountyFields',
+                'Required parameter "bountyFields" was null or undefined when calling editBounty().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/bounties/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BountyFieldsToJSON(requestParameters['bountyFields']),
+        };
+    }
+
+    /**
+     * Changing the number of places adjusts the reserve. The price cannot change.
+     * Change only the bounty fields you send
+     */
+    async editBountyRaw(requestParameters: EditBountyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Bounty>> {
+        const requestOptions = await this.editBountyRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BountyFromJSON(jsonValue));
+    }
+
+    /**
+     * Changing the number of places adjusts the reserve. The price cannot change.
+     * Change only the bounty fields you send
+     */
+    async editBounty(requestParameters: EditBountyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Bounty> {
+        const response = await this.editBountyRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for editContest without sending the request
+     */
+    async editContestRequestOpts(requestParameters: EditContestOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling editContest().'
+            );
+        }
+
+        if (requestParameters['editContestRequest'] == null) {
+            throw new runtime.RequiredError(
+                'editContestRequest',
+                'Required parameter "editContestRequest" was null or undefined when calling editContest().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/contests/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EditContestRequestToJSON(requestParameters['editContestRequest']),
+        };
+    }
+
+    /**
+     * Change the description or extend an open contest
+     */
+    async editContestRaw(requestParameters: EditContestOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContestDetails>> {
+        const requestOptions = await this.editContestRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ContestDetailsFromJSON(jsonValue));
+    }
+
+    /**
+     * Change the description or extend an open contest
+     */
+    async editContest(requestParameters: EditContestOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContestDetails> {
+        const response = await this.editContestRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for editContestEntry without sending the request
+     */
+    async editContestEntryRequestOpts(requestParameters: EditContestEntryOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling editContestEntry().'
+            );
+        }
+
+        if (requestParameters['entryId'] == null) {
+            throw new runtime.RequiredError(
+                'entryId',
+                'Required parameter "entryId" was null or undefined when calling editContestEntry().'
+            );
+        }
+
+        if (requestParameters['editContestEntryRequest'] == null) {
+            throw new runtime.RequiredError(
+                'editContestEntryRequest',
+                'Required parameter "editContestEntryRequest" was null or undefined when calling editContestEntry().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/contests/{id}/entries/{entryId}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{entryId}', encodeURIComponent(String(requestParameters['entryId'])));
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EditContestEntryRequestToJSON(requestParameters['editContestEntryRequest']),
+        };
+    }
+
+    /**
+     * Hide or show an entry on the website
+     */
+    async editContestEntryRaw(requestParameters: EditContestEntryOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContestEntry>> {
+        const requestOptions = await this.editContestEntryRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ContestEntryFromJSON(jsonValue));
+    }
+
+    /**
+     * Hide or show an entry on the website
+     */
+    async editContestEntry(requestParameters: EditContestEntryOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContestEntry> {
+        const response = await this.editContestEntryRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for editPostComment without sending the request
+     */
+    async editPostCommentRequestOpts(requestParameters: EditPostCommentRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling editPostComment().'
+            );
+        }
+
+        if (requestParameters['commentInput'] == null) {
+            throw new runtime.RequiredError(
+                'commentInput',
+                'Required parameter "commentInput" was null or undefined when calling editPostComment().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/comments/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommentInputToJSON(requestParameters['commentInput']),
+        };
+    }
+
+    /**
+     * Replace the text of your own comment
+     */
+    async editPostCommentRaw(requestParameters: EditPostCommentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostComment>> {
+        const requestOptions = await this.editPostCommentRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PostCommentFromJSON(jsonValue));
+    }
+
+    /**
+     * Replace the text of your own comment
+     */
+    async editPostComment(requestParameters: EditPostCommentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostComment> {
+        const response = await this.editPostCommentRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for editProduct without sending the request
+     */
+    async editProductRequestOpts(requestParameters: EditProductRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling editProduct().'
+            );
+        }
+
+        if (requestParameters['shopFields'] == null) {
+            throw new runtime.RequiredError(
+                'shopFields',
+                'Required parameter "shopFields" was null or undefined when calling editProduct().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/products/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ShopFieldsToJSON(requestParameters['shopFields']),
+        };
+    }
+
+    /**
+     * Change only the product fields you send
+     */
+    async editProductRaw(requestParameters: EditProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ShopProduct>> {
+        const requestOptions = await this.editProductRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ShopProductFromJSON(jsonValue));
+    }
+
+    /**
+     * Change only the product fields you send
+     */
+    async editProduct(requestParameters: EditProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ShopProduct> {
+        const response = await this.editProductRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for editTokenPost without sending the request
+     */
+    async editTokenPostRequestOpts(requestParameters: EditTokenPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling editTokenPost().'
+            );
+        }
+
+        if (requestParameters['tokenPostFields'] == null) {
+            throw new runtime.RequiredError(
+                'tokenPostFields',
+                'Required parameter "tokenPostFields" was null or undefined when calling editTokenPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/posts/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TokenPostFieldsToJSON(requestParameters['tokenPostFields']),
+        };
+    }
+
+    /**
+     * Send at least one field. The address stays the same even if you change the title. Check warning for rewards your balance cannot cover.
+     * Change only the post fields you send
+     */
+    async editTokenPostRaw(requestParameters: EditTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TokenPost>> {
+        const requestOptions = await this.editTokenPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TokenPostFromJSON(jsonValue));
+    }
+
+    /**
+     * Send at least one field. The address stays the same even if you change the title. Check warning for rewards your balance cannot cover.
+     * Change only the post fields you send
+     */
+    async editTokenPost(requestParameters: EditTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TokenPost> {
+        const response = await this.editTokenPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for endAirdrop without sending the request
+     */
+    async endAirdropRequestOpts(requestParameters: EndAirdropRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling endAirdrop().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/airdrop`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Returns unclaimed tokens to your balance, even after the deadline if the automatic refund is still pending. Either kind of API key works.
+     * End your running airdrop
+     */
+    async endAirdropRaw(requestParameters: EndAirdropRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.endAirdropRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Returns unclaimed tokens to your balance, even after the deadline if the automatic refund is still pending. Either kind of API key works.
+     * End your running airdrop
+     */
+    async endAirdrop(requestParameters: EndAirdropRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.endAirdropRaw(requestParameters, initOverrides);
     }
 
     /**
@@ -659,6 +4689,69 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getAirdrop without sending the request
+     */
+    async getAirdropRequestOpts(requestParameters: GetAirdropRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling getAirdrop().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/airdrop`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Subtract claimedParticipants from participants and round down to find how many more people can claim without further referrals. Either kind of API key works.
+     * Check your running airdrop
+     */
+    async getAirdropRaw(requestParameters: GetAirdropRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Airdrop>> {
+        const requestOptions = await this.getAirdropRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AirdropFromJSON(jsonValue));
+    }
+
+    /**
+     * Subtract claimedParticipants from participants and round down to find how many more people can claim without further referrals. Either kind of API key works.
+     * Check your running airdrop
+     */
+    async getAirdrop(requestParameters: GetAirdropRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Airdrop> {
+        const response = await this.getAirdropRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getAssets without sending the request
      */
     async getAssetsRequestOpts(): Promise<runtime.RequestOpts> {
@@ -745,6 +4838,67 @@ export class MintMeApi extends runtime.BaseAPI {
      */
     async getBalances(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: BalanceResult; }> {
         const response = await this.getBalancesRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getBounty without sending the request
+     */
+    async getBountyRequestOpts(requestParameters: GetBountyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getBounty().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/bounties/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Get one of your bounties
+     */
+    async getBountyRaw(requestParameters: GetBountyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Bounty>> {
+        const requestOptions = await this.getBountyRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BountyFromJSON(jsonValue));
+    }
+
+    /**
+     * Get one of your bounties
+     */
+    async getBounty(requestParameters: GetBountyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Bounty> {
+        const response = await this.getBountyRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1004,6 +5158,134 @@ export class MintMeApi extends runtime.BaseAPI {
      */
     async getCoinGeckoTickers(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<CoinGeckoTicker>> {
         const response = await this.getCoinGeckoTickersRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getContest without sending the request
+     */
+    async getContestRequestOpts(requestParameters: GetContestRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getContest().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/contests/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Read your contest, including hidden entries and the fee per prize
+     */
+    async getContestRaw(requestParameters: GetContestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContestDetails>> {
+        const requestOptions = await this.getContestRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ContestDetailsFromJSON(jsonValue));
+    }
+
+    /**
+     * Read your contest, including hidden entries and the fee per prize
+     */
+    async getContest(requestParameters: GetContestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContestDetails> {
+        const response = await this.getContestRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getConversationMessages without sending the request
+     */
+    async getConversationMessagesRequestOpts(requestParameters: GetConversationMessagesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getConversationMessages().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/conversations/{id}/messages`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Returns up to 100 messages, oldest first. Use the last ID as after for the next page.
+     * Read private messages without marking them as read
+     */
+    async getConversationMessagesRaw(requestParameters: GetConversationMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<PrivateMessage>>> {
+        const requestOptions = await this.getConversationMessagesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(PrivateMessageFromJSON));
+    }
+
+    /**
+     * Returns up to 100 messages, oldest first. Use the last ID as after for the next page.
+     * Read private messages without marking them as read
+     */
+    async getConversationMessages(requestParameters: GetConversationMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<PrivateMessage>> {
+        const response = await this.getConversationMessagesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1272,6 +5554,69 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getDiscordRoles without sending the request
+     */
+    async getDiscordRolesRequestOpts(requestParameters: GetDiscordRolesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling getDiscordRoles().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/discord`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Use both API keys. Connect or disconnect a server on the website at connectUrl. When connected is false the list is empty. A saved limit stays visible even if the bot can no longer assign the role.
+     * List Discord roles and their minimum token balances
+     */
+    async getDiscordRolesRaw(requestParameters: GetDiscordRolesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetDiscordRoles200Response>> {
+        const requestOptions = await this.getDiscordRolesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetDiscordRoles200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Use both API keys. Connect or disconnect a server on the website at connectUrl. When connected is false the list is empty. A saved limit stays visible even if the bot can no longer assign the role.
+     * List Discord roles and their minimum token balances
+     */
+    async getDiscordRoles(requestParameters: GetDiscordRolesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDiscordRoles200Response> {
+        const response = await this.getDiscordRolesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getFinishedOrders without sending the request
      */
     async getFinishedOrdersRequestOpts(requestParameters: GetFinishedOrdersRequest): Promise<runtime.RequestOpts> {
@@ -1362,6 +5707,73 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getHoldings without sending the request
+     */
+    async getHoldingsRequestOpts(requestParameters: GetHoldingsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling getHoldings().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['min'] != null) {
+            queryParameters['min'] = requestParameters['min'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/holdings/{token}`;
+        urlPath = urlPath.replace('{token}', encodeURIComponent(String(requestParameters['token'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Answers whether the signed-in user holds at least `min` of a token, for example to admit holders of 100 tokens to a group or to unlock a character in a game. The exact balance is not returned.  Counted, the same way as for the Discord roles of a token:  - the available balance on MintMe, also of a token that is not deployed to a blockchain, - the balance of every blockchain wallet connected to the MintMe account.  Not counted: bonus tokens, tokens in open sell orders and the locked tokens of the token\'s creator.  `complete` is `false` when a connected wallet could not be read at the moment. The user may then hold more than was counted, so do not take access away because of `holds: false` with `complete: false`: ask again later. `holds: true` stands in any case, because an unread wallet could only add to it.  Works with a token of \"Sign in with MintMe\" that has the scope `holdings` (see `/dev/api/v2/auth/user/me`). API keys and `client_credentials` tokens check the holdings of their owner.
+     * Returns whether the signed-in user holds at least the given amount of a token
+     */
+    async getHoldingsRaw(requestParameters: GetHoldingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Holdings>> {
+        const requestOptions = await this.getHoldingsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HoldingsFromJSON(jsonValue));
+    }
+
+    /**
+     * Answers whether the signed-in user holds at least `min` of a token, for example to admit holders of 100 tokens to a group or to unlock a character in a game. The exact balance is not returned.  Counted, the same way as for the Discord roles of a token:  - the available balance on MintMe, also of a token that is not deployed to a blockchain, - the balance of every blockchain wallet connected to the MintMe account.  Not counted: bonus tokens, tokens in open sell orders and the locked tokens of the token\'s creator.  `complete` is `false` when a connected wallet could not be read at the moment. The user may then hold more than was counted, so do not take access away because of `holds: false` with `complete: false`: ask again later. `holds: true` stands in any case, because an unread wallet could only add to it.  Works with a token of \"Sign in with MintMe\" that has the scope `holdings` (see `/dev/api/v2/auth/user/me`). API keys and `client_credentials` tokens check the holdings of their owner.
+     * Returns whether the signed-in user holds at least the given amount of a token
+     */
+    async getHoldings(requestParameters: GetHoldingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Holdings> {
+        const response = await this.getHoldingsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getMarket without sending the request
      */
     async getMarketRequestOpts(requestParameters: GetMarketRequest): Promise<runtime.RequestOpts> {
@@ -1431,6 +5843,57 @@ export class MintMeApi extends runtime.BaseAPI {
      */
     async getMarket(requestParameters: GetMarketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MarketStatusDetails> {
         const response = await this.getMarketRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getMarketRules without sending the request
+     */
+    async getMarketRulesRequestOpts(requestParameters: GetMarketRulesRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['market'] != null) {
+            queryParameters['market'] = requestParameters['market'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/dev/api/v2/open/markets/`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Use it to build a valid order before sending it to /dev/api/v2/auth/user/orders. Without offset and limit, returns in one response every coin market (MINTME_BTC, MINTME_USDT, ...) first, then every token market traded in the last 30 days. With offset or limit, pages through all markets. With market, returns a list with that one market. Data may be up to 60 seconds old. On an order_book market the amount is always in the base currency. For market orders, we request cancellation of any unfilled part immediately, but it can still trade until cancellation is confirmed. Check status before placing a replacement order. On a bonding_curve market the curve sets the price: send only market orders (an order with a price is refused), with the amount in the quote currency to buy and in the base currency to sell; amount_precision and min_amount apply to both, and a buy order worth less than the smallest base amount is refused. The minimum order value is set in US dollars, so min_order_value changes with the exchange rate. A buy order that matches cheaper sell orders is counted at the prices of those sell orders. Token order_book markets also have an upper limit of price and order value in US dollars; an order above it is refused with the current limit in the message.
+     * Returns the trading rules of markets: precision, minimum order, order types and fees.
+     */
+    async getMarketRulesRaw(requestParameters: GetMarketRulesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<MarketRules>>> {
+        const requestOptions = await this.getMarketRulesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(MarketRulesFromJSON));
+    }
+
+    /**
+     * Use it to build a valid order before sending it to /dev/api/v2/auth/user/orders. Without offset and limit, returns in one response every coin market (MINTME_BTC, MINTME_USDT, ...) first, then every token market traded in the last 30 days. With offset or limit, pages through all markets. With market, returns a list with that one market. Data may be up to 60 seconds old. On an order_book market the amount is always in the base currency. For market orders, we request cancellation of any unfilled part immediately, but it can still trade until cancellation is confirmed. Check status before placing a replacement order. On a bonding_curve market the curve sets the price: send only market orders (an order with a price is refused), with the amount in the quote currency to buy and in the base currency to sell; amount_precision and min_amount apply to both, and a buy order worth less than the smallest base amount is refused. The minimum order value is set in US dollars, so min_order_value changes with the exchange rate. A buy order that matches cheaper sell orders is counted at the prices of those sell orders. Token order_book markets also have an upper limit of price and order value in US dollars; an order above it is refused with the current limit in the message.
+     * Returns the trading rules of markets: precision, minimum order, order types and fees.
+     */
+    async getMarketRules(requestParameters: GetMarketRulesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<MarketRules>> {
+        const response = await this.getMarketRulesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1510,6 +5973,209 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getNotificationSettings without sending the request
+     */
+    async getNotificationSettingsRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/notifications/settings`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Website and email: deposit, withdrawal, new_investor, new_post, new_post.rewards, deployed, token_marketing_tips, new_tip, new_message, thread.comment. Website only: new_follower, mention.post, mention.comment. True means enabled.
+     * Get website and email preferences by notification kind
+     */
+    async getNotificationSettingsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: GetNotificationSettings200ResponseValue; }>> {
+        const requestOptions = await this.getNotificationSettingsRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => runtime.mapValues(jsonValue, GetNotificationSettings200ResponseValueFromJSON));
+    }
+
+    /**
+     * Website and email: deposit, withdrawal, new_investor, new_post, new_post.rewards, deployed, token_marketing_tips, new_tip, new_message, thread.comment. Website only: new_follower, mention.post, mention.comment. True means enabled.
+     * Get website and email preferences by notification kind
+     */
+    async getNotificationSettings(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: GetNotificationSettings200ResponseValue; }> {
+        const response = await this.getNotificationSettingsRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getNotifications without sending the request
+     */
+    async getNotificationsRequestOpts(requestParameters: GetNotificationsRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
+        }
+
+        if (requestParameters['types'] != null) {
+            queryParameters['types'] = requestParameters['types']!.join(runtime.COLLECTION_FORMATS["csv"]);
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/notifications`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Returns up to 90 matching personal notifications plus site announcements from the last 90 days. Reading does not mark them as read. Both kinds of API key work. Save the first id for your next request with the same filters.
+     * List account notifications, newest first
+     */
+    async getNotificationsRaw(requestParameters: GetNotificationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<GetNotifications200ResponseInner>>> {
+        const requestOptions = await this.getNotificationsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(GetNotifications200ResponseInnerFromJSON));
+    }
+
+    /**
+     * Returns up to 90 matching personal notifications plus site announcements from the last 90 days. Reading does not mark them as read. Both kinds of API key work. Save the first id for your next request with the same filters.
+     * List account notifications, newest first
+     */
+    async getNotifications(requestParameters: GetNotificationsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<GetNotifications200ResponseInner>> {
+        const response = await this.getNotificationsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getOrder without sending the request
+     */
+    async getOrderRequestOpts(requestParameters: GetOrderRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getOrder().'
+            );
+        }
+
+        if (requestParameters['base'] == null) {
+            throw new runtime.RequiredError(
+                'base',
+                'Required parameter "base" was null or undefined when calling getOrder().'
+            );
+        }
+
+        if (requestParameters['quote'] == null) {
+            throw new runtime.RequiredError(
+                'quote',
+                'Required parameter "quote" was null or undefined when calling getOrder().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['base'] != null) {
+            queryParameters['base'] = requestParameters['base'];
+        }
+
+        if (requestParameters['quote'] != null) {
+            queryParameters['quote'] = requestParameters['quote'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/orders/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Use the id from the response of placing an order and the same base and quote. The amount is the original amount of the order. For a limit buy of a token it is the amount after the fee was set aside. A market buy is placed for a sum of money, so its amount is the amount bought, and its status is cancelled when a part of the money was not spent. The fee is what was taken so far, in feeCurrency. The timestamp is the last trade of the order, or its creation when there was none yet. A cancelled order is shown only when part of it was filled before.
+     * Returns one order related to user, open or finished, with its status and filled amount
+     */
+    async getOrderRaw(requestParameters: GetOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UserOrder>> {
+        const requestOptions = await this.getOrderRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => UserOrderFromJSON(jsonValue));
+    }
+
+    /**
+     * Use the id from the response of placing an order and the same base and quote. The amount is the original amount of the order. For a limit buy of a token it is the amount after the fee was set aside. A market buy is placed for a sum of money, so its amount is the amount bought, and its status is cancelled when a part of the money was not spent. The fee is what was taken so far, in feeCurrency. The timestamp is the last trade of the order, or its creation when there was none yet. A cancelled order is shown only when part of it was filled before.
+     * Returns one order related to user, open or finished, with its status and filled amount
+     */
+    async getOrder(requestParameters: GetOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UserOrder> {
+        const response = await this.getOrderRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getOrderBook without sending the request
      */
     async getOrderBookRequestOpts(requestParameters: GetOrderBookRequest): Promise<runtime.RequestOpts> {
@@ -1559,6 +6225,417 @@ export class MintMeApi extends runtime.BaseAPI {
      */
     async getOrderBook(requestParameters: GetOrderBookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OrderBook> {
         const response = await this.getOrderBookRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getOwnToken without sending the request
+     */
+    async getOwnTokenRequestOpts(requestParameters: GetOwnTokenRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling getOwnToken().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Read one of your token pages
+     */
+    async getOwnTokenRaw(requestParameters: GetOwnTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OwnedToken>> {
+        const requestOptions = await this.getOwnTokenRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OwnedTokenFromJSON(jsonValue));
+    }
+
+    /**
+     * Read one of your token pages
+     */
+    async getOwnToken(requestParameters: GetOwnTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OwnedToken> {
+        const response = await this.getOwnTokenRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getProduct without sending the request
+     */
+    async getProductRequestOpts(requestParameters: GetProductRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getProduct().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/products/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Get a product in your shop
+     */
+    async getProductRaw(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ShopProduct>> {
+        const requestOptions = await this.getProductRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ShopProductFromJSON(jsonValue));
+    }
+
+    /**
+     * Get a product in your shop
+     */
+    async getProduct(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ShopProduct> {
+        const response = await this.getProductRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getPromotionHistory without sending the request
+     */
+    async getPromotionHistoryRequestOpts(requestParameters: GetPromotionHistoryRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/promotions`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Use either kind of API key, not a visitor sign-in token. Includes purchases on the website and other promotion activity.
+     * List your account\'s promotion history, newest first
+     */
+    async getPromotionHistoryRaw(requestParameters: GetPromotionHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<GetPromotionHistory200ResponseInner>>> {
+        const requestOptions = await this.getPromotionHistoryRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(GetPromotionHistory200ResponseInnerFromJSON));
+    }
+
+    /**
+     * Use either kind of API key, not a visitor sign-in token. Includes purchases on the website and other promotion activity.
+     * List your account\'s promotion history, newest first
+     */
+    async getPromotionHistory(requestParameters: GetPromotionHistoryRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<GetPromotionHistory200ResponseInner>> {
+        const response = await this.getPromotionHistoryRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getPublicToken without sending the request
+     */
+    async getPublicTokenRequestOpts(requestParameters: GetPublicTokenRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling getPublicToken().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/dev/api/v2/open/tokens/{name}`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Includes contracts and markets, even if the token has no recent trades. Page and market data may be cached for one minute.
+     * Read a public token page
+     */
+    async getPublicTokenRaw(requestParameters: GetPublicTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicToken>> {
+        const requestOptions = await this.getPublicTokenRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PublicTokenFromJSON(jsonValue));
+    }
+
+    /**
+     * Includes contracts and markets, even if the token has no recent trades. Page and market data may be cached for one minute.
+     * Read a public token page
+     */
+    async getPublicToken(requestParameters: GetPublicTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicToken> {
+        const response = await this.getPublicTokenRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getRewardLink without sending the request
+     */
+    async getRewardLinkRequestOpts(requestParameters: GetRewardLinkRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getRewardLink().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/reward-links/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Example: GET /dev/api/v2/auth/user/reward-links/17. Returns the same fields as creation. Share only active links. A claimed link cannot be used again. While the token is blocked, an active link shows as unavailable and cannot be claimed, a reservation that is not confirmed can stay pending until the block ends, and a claimed link stays claimed. claimedAt is null until payment finishes, then gives the Unix time in seconds. No recipient data is returned. If status is cancelled and cancelledAt is null, the link is disabled but the return is not confirmed. Repeat DELETE for that link to finish the return. Once confirmed, cancelledAt gives the Unix time in seconds.
+     * Check one of your rewards
+     */
+    async getRewardLinkRaw(requestParameters: GetRewardLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RewardLink>> {
+        const requestOptions = await this.getRewardLinkRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RewardLinkFromJSON(jsonValue));
+    }
+
+    /**
+     * Example: GET /dev/api/v2/auth/user/reward-links/17. Returns the same fields as creation. Share only active links. A claimed link cannot be used again. While the token is blocked, an active link shows as unavailable and cannot be claimed, a reservation that is not confirmed can stay pending until the block ends, and a claimed link stays claimed. claimedAt is null until payment finishes, then gives the Unix time in seconds. No recipient data is returned. If status is cancelled and cancelledAt is null, the link is disabled but the return is not confirmed. Repeat DELETE for that link to finish the return. Once confirmed, cancelledAt gives the Unix time in seconds.
+     * Check one of your rewards
+     */
+    async getRewardLink(requestParameters: GetRewardLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RewardLink> {
+        const response = await this.getRewardLinkRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getSignedInUser without sending the request
+     */
+    async getSignedInUserRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/me`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Lets visitors of your website or game sign in with their MintMe account. It is the standard OAuth 2.0 authorization code flow:  1. In the MintMe settings create an OAuth client and enter the redirect address of your website. It must begin with `https://` (only an address on your own computer may begin with `http://`) and have no `#`. 2. Send the visitor to `https://www.mintme.com/oauth/v2/auth?response_type=code&client_id={id}&redirect_uri={address}&scope=profile&state={random}`. The visitor signs in to MintMe and allows or cancels the request. Separate several scopes with a space: `scope=profile%20holdings`. 3. The visitor returns to your redirect address with `code` and `state`, or with `error=access_denied`. Check that `state` is the one you sent. 4. Within 30 seconds send from your server `POST https://www.mintme.com/oauth/v2/token` with `grant_type=authorization_code`, `client_id`, `client_secret`, `code` and the same `redirect_uri`. You get `access_token` (valid for one hour) and `refresh_token` (valid for 14 days, use it with `grant_type=refresh_token`). 5. Call this endpoint with the header `Authorization: Bearer {access_token}`. Recognise the person by `id`: the nickname can change.  A token of this flow belongs to the visitor and opens only the endpoints of the scopes the visitor agreed to: `profile` opens this endpoint and `holdings` opens `/dev/api/v2/auth/user/holdings/{token}`. Repeated `holdings` checks with different minimum amounts can reveal the exact combined balance on MintMe and in connected wallets. Other endpoints return 403, so the token cannot trade or withdraw funds. API keys and `client_credentials` tokens also work here and return their owner.
+     * Returns the account of the signed-in user (Sign in with MintMe)
+     */
+    async getSignedInUserRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SignedInUser>> {
+        const requestOptions = await this.getSignedInUserRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SignedInUserFromJSON(jsonValue));
+    }
+
+    /**
+     * Lets visitors of your website or game sign in with their MintMe account. It is the standard OAuth 2.0 authorization code flow:  1. In the MintMe settings create an OAuth client and enter the redirect address of your website. It must begin with `https://` (only an address on your own computer may begin with `http://`) and have no `#`. 2. Send the visitor to `https://www.mintme.com/oauth/v2/auth?response_type=code&client_id={id}&redirect_uri={address}&scope=profile&state={random}`. The visitor signs in to MintMe and allows or cancels the request. Separate several scopes with a space: `scope=profile%20holdings`. 3. The visitor returns to your redirect address with `code` and `state`, or with `error=access_denied`. Check that `state` is the one you sent. 4. Within 30 seconds send from your server `POST https://www.mintme.com/oauth/v2/token` with `grant_type=authorization_code`, `client_id`, `client_secret`, `code` and the same `redirect_uri`. You get `access_token` (valid for one hour) and `refresh_token` (valid for 14 days, use it with `grant_type=refresh_token`). 5. Call this endpoint with the header `Authorization: Bearer {access_token}`. Recognise the person by `id`: the nickname can change.  A token of this flow belongs to the visitor and opens only the endpoints of the scopes the visitor agreed to: `profile` opens this endpoint and `holdings` opens `/dev/api/v2/auth/user/holdings/{token}`. Repeated `holdings` checks with different minimum amounts can reveal the exact combined balance on MintMe and in connected wallets. Other endpoints return 403, so the token cannot trade or withdraw funds. API keys and `client_credentials` tokens also work here and return their owner.
+     * Returns the account of the signed-in user (Sign in with MintMe)
+     */
+    async getSignedInUser(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SignedInUser> {
+        const response = await this.getSignedInUserRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getSignupBonus without sending the request
+     */
+    async getSignupBonusRequestOpts(requestParameters: GetSignupBonusRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling getSignupBonus().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/signup-bonus`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * See the sign-up link and how many places are left
+     */
+    async getSignupBonusRaw(requestParameters: GetSignupBonusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SignupBonus>> {
+        const requestOptions = await this.getSignupBonusRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SignupBonusFromJSON(jsonValue));
+    }
+
+    /**
+     * See the sign-up link and how many places are left
+     */
+    async getSignupBonus(requestParameters: GetSignupBonusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SignupBonus> {
+        const response = await this.getSignupBonusRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1653,6 +6730,538 @@ export class MintMeApi extends runtime.BaseAPI {
      */
     async getTicker(requestParameters: GetTickerRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: Ticker; }> {
         const response = await this.getTickerRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTokenDeployment without sending the request
+     */
+    async getTokenDeploymentRequestOpts(requestParameters: GetTokenDeploymentRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling getTokenDeployment().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/deployment`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Before launch, prices include the fee and any current discount. When free is true the ordinary launch costs nothing. Liquidity Tokens use liquidityMarket and pay the listed price unless paid by mining. After launch starts, the lists are empty. Poll here or subscribe to token.deployed.
+     * Check a launch or see the launch choices
+     */
+    async getTokenDeploymentRaw(requestParameters: GetTokenDeploymentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetTokenDeployment200Response>> {
+        const requestOptions = await this.getTokenDeploymentRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetTokenDeployment200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Before launch, prices include the fee and any current discount. When free is true the ordinary launch costs nothing. Liquidity Tokens use liquidityMarket and pay the listed price unless paid by mining. After launch starts, the lists are empty. Poll here or subscribe to token.deployed.
+     * Check a launch or see the launch choices
+     */
+    async getTokenDeployment(requestParameters: GetTokenDeploymentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetTokenDeployment200Response> {
+        const response = await this.getTokenDeploymentRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTokenDeploymentMining without sending the request
+     */
+    async getTokenDeploymentMiningRequestOpts(requestParameters: GetTokenDeploymentMiningRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling getTokenDeploymentMining().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/deployment/mining`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * For a first launch only. Ask the owner before using their processor. Load scriptUrl in a browser and start Client.User with siteKey and user. Poll every 30 seconds; confirmations can take several minutes. The website and API share the same unused hashes. When confirmed reaches needed, POST deployment with payment set to mining.
+     * Mine a free launch on the MintMe blockchain
+     */
+    async getTokenDeploymentMiningRaw(requestParameters: GetTokenDeploymentMiningRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetTokenDeploymentMining200Response>> {
+        const requestOptions = await this.getTokenDeploymentMiningRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetTokenDeploymentMining200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * For a first launch only. Ask the owner before using their processor. Load scriptUrl in a browser and start Client.User with siteKey and user. Poll every 30 seconds; confirmations can take several minutes. The website and API share the same unused hashes. When confirmed reaches needed, POST deployment with payment set to mining.
+     * Mine a free launch on the MintMe blockchain
+     */
+    async getTokenDeploymentMining(requestParameters: GetTokenDeploymentMiningRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetTokenDeploymentMining200Response> {
+        const response = await this.getTokenDeploymentMiningRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTokenHolders without sending the request
+     */
+    async getTokenHoldersRequestOpts(requestParameters: GetTokenHoldersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling getTokenHolders().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['min'] != null) {
+            queryParameters['min'] = requestParameters['min'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/holders`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Use either kind of private API key. Lists positive available balances, including bonuses and excluding locked tokens and tokens in sell orders, from largest to smallest. Includes your own balance when positive. Balances may be up to 30 seconds old. Increase offset by the number returned to read the next page.
+     * List the holders of your token
+     */
+    async getTokenHoldersRaw(requestParameters: GetTokenHoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetTokenHolders200Response>> {
+        const requestOptions = await this.getTokenHoldersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetTokenHolders200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Use either kind of private API key. Lists positive available balances, including bonuses and excluding locked tokens and tokens in sell orders, from largest to smallest. Includes your own balance when positive. Balances may be up to 30 seconds old. Increase offset by the number returned to read the next page.
+     * List the holders of your token
+     */
+    async getTokenHolders(requestParameters: GetTokenHoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetTokenHolders200Response> {
+        const response = await this.getTokenHoldersRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTokenPost without sending the request
+     */
+    async getTokenPostRequestOpts(requestParameters: GetTokenPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getTokenPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/posts/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Read one of your posts
+     */
+    async getTokenPostRaw(requestParameters: GetTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TokenPost>> {
+        const requestOptions = await this.getTokenPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TokenPostFromJSON(jsonValue));
+    }
+
+    /**
+     * Read one of your posts
+     */
+    async getTokenPost(requestParameters: GetTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TokenPost> {
+        const response = await this.getTokenPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTokenPromotion without sending the request
+     */
+    async getTokenPromotionRequestOpts(requestParameters: GetTokenPromotionRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling getTokenPromotion().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/promotion`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Use either kind of API key, not a visitor sign-in token. Each tariff lists the price by coin. Use its duration and one of those coins to buy a promotion.
+     * Check your token\'s promotion and prices
+     */
+    async getTokenPromotionRaw(requestParameters: GetTokenPromotionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetTokenPromotion200Response>> {
+        const requestOptions = await this.getTokenPromotionRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetTokenPromotion200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Use either kind of API key, not a visitor sign-in token. Each tariff lists the price by coin. Use its duration and one of those coins to buy a promotion.
+     * Check your token\'s promotion and prices
+     */
+    async getTokenPromotion(requestParameters: GetTokenPromotionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetTokenPromotion200Response> {
+        const response = await this.getTokenPromotionRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTokenSales without sending the request
+     */
+    async getTokenSalesRequestOpts(requestParameters: GetTokenSalesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling getTokenSales().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['start'] != null) {
+            queryParameters['start'] = requestParameters['start'];
+        }
+
+        if (requestParameters['end'] != null) {
+            queryParameters['end'] = requestParameters['end'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['format'] != null) {
+            queryParameters['format'] = requestParameters['format'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/sales`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Includes your completed trades on all markets of this token, including automatic prices and wallet trades. Amounts are decimal strings. For sales, value is the amount before fees. For purchases, value is the total spent, including the fee. Do not add the fee again. Net is value minus fee. Totals cover the whole period, even on an empty page. Keep the same dates and increase offset by limit until a page has fewer than limit trades.
+     * Read your sales and purchases of a token you own
+     */
+    async getTokenSalesRaw(requestParameters: GetTokenSalesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetTokenSales200Response>> {
+        const requestOptions = await this.getTokenSalesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetTokenSales200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Includes your completed trades on all markets of this token, including automatic prices and wallet trades. Amounts are decimal strings. For sales, value is the amount before fees. For purchases, value is the total spent, including the fee. Do not add the fee again. Net is value minus fee. Totals cover the whole period, even on an empty page. Keep the same dates and increase offset by limit until a page has fewer than limit trades.
+     * Read your sales and purchases of a token you own
+     */
+    async getTokenSales(requestParameters: GetTokenSalesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetTokenSales200Response> {
+        const response = await this.getTokenSalesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTokenVote without sending the request
+     */
+    async getTokenVoteRequestOpts(requestParameters: GetTokenVoteRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getTokenVote().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/votes/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Read a vote and the result for each answer
+     */
+    async getTokenVoteRaw(requestParameters: GetTokenVoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TokenVote>> {
+        const requestOptions = await this.getTokenVoteRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TokenVoteFromJSON(jsonValue));
+    }
+
+    /**
+     * Read a vote and the result for each answer
+     */
+    async getTokenVote(requestParameters: GetTokenVoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TokenVote> {
+        const response = await this.getTokenVoteRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTokenWebsiteFile without sending the request
+     */
+    async getTokenWebsiteFileRequestOpts(requestParameters: GetTokenWebsiteFileRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling getTokenWebsiteFile().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/website-confirmation`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Serve the content unchanged under the returned filename at your website, then POST its base URL to this address.
+     * Get the file to confirm your website
+     */
+    async getTokenWebsiteFileRaw(requestParameters: GetTokenWebsiteFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetTokenWebsiteFile200Response>> {
+        const requestOptions = await this.getTokenWebsiteFileRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetTokenWebsiteFile200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Serve the content unchanged under the returned filename at your website, then POST its base URL to this address.
+     * Get the file to confirm your website
+     */
+    async getTokenWebsiteFile(requestParameters: GetTokenWebsiteFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetTokenWebsiteFile200Response> {
+        const response = await this.getTokenWebsiteFileRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1804,6 +7413,26 @@ export class MintMeApi extends runtime.BaseAPI {
             queryParameters['limit'] = requestParameters['limit'];
         }
 
+        if (requestParameters['base'] != null) {
+            queryParameters['base'] = requestParameters['base'];
+        }
+
+        if (requestParameters['quote'] != null) {
+            queryParameters['quote'] = requestParameters['quote'];
+        }
+
+        if (requestParameters['start'] != null) {
+            queryParameters['start'] = requestParameters['start'];
+        }
+
+        if (requestParameters['end'] != null) {
+            queryParameters['end'] = requestParameters['end'];
+        }
+
+        if (requestParameters['side'] != null) {
+            queryParameters['side'] = requestParameters['side'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
@@ -1834,7 +7463,8 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns finished orders related to user
+     * GET /dev/api/v2/auth/user/orders/finished?base=MY_TOKEN&quote=MINTME&side=buy&start=1793491200&end=1796083199&offset=0&limit=100. Despite its name this endpoint returns executed trades, not orders. For example, an exchange order filled in three parts gives three entries with the same orderId. Exchange trades keep the order in which the exchange recorded them, which can differ from trade time. Exchange, bonding-curve and external wallet (DEX) trades are in one list. All filters are optional, can be combined and are applied before offset and limit. To download a whole period, set end to a past time, keep the filters and raise offset by limit until a page has fewer than limit entries. Without start, only the last 12 months are searched; set start to read older trades. Without base and quote, a filtered search covers the coin markets and the current markets of the user\'s tokens; name a token market to read one that is closed now. With any filter, wallet (DEX) trades are listed only once completed, by the time they were started. For a very long history ask for shorter periods, for example one month at a time: a high offset is slower.
+     * Returns executed trades of the user
      */
     async getUserFinishedOrdersRaw(requestParameters: GetUserFinishedOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<UserDeal>>> {
         const requestOptions = await this.getUserFinishedOrdersRequestOpts(requestParameters);
@@ -1844,7 +7474,8 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns finished orders related to user
+     * GET /dev/api/v2/auth/user/orders/finished?base=MY_TOKEN&quote=MINTME&side=buy&start=1793491200&end=1796083199&offset=0&limit=100. Despite its name this endpoint returns executed trades, not orders. For example, an exchange order filled in three parts gives three entries with the same orderId. Exchange trades keep the order in which the exchange recorded them, which can differ from trade time. Exchange, bonding-curve and external wallet (DEX) trades are in one list. All filters are optional, can be combined and are applied before offset and limit. To download a whole period, set end to a past time, keep the filters and raise offset by limit until a page has fewer than limit entries. Without start, only the last 12 months are searched; set start to read older trades. Without base and quote, a filtered search covers the coin markets and the current markets of the user\'s tokens; name a token market to read one that is closed now. With any filter, wallet (DEX) trades are listed only once completed, by the time they were started. For a very long history ask for shorter periods, for example one month at a time: a high offset is slower.
+     * Returns executed trades of the user
      */
     async getUserFinishedOrders(requestParameters: GetUserFinishedOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<UserDeal>> {
         const response = await this.getUserFinishedOrdersRaw(requestParameters, initOverrides);
@@ -1905,6 +7536,1139 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getWebhooks without sending the request
+     */
+    async getWebhooksRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/webhooks`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * A webhook is switched off (active is false) after 100 failed attempts in a row. To start it again, delete it and create a new one.
+     * List webhooks of your tokens
+     */
+    async getWebhooksRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Webhook>>> {
+        const requestOptions = await this.getWebhooksRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(WebhookFromJSON));
+    }
+
+    /**
+     * A webhook is switched off (active is false) after 100 failed attempts in a row. To start it again, delete it and create a new one.
+     * List webhooks of your tokens
+     */
+    async getWebhooks(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Webhook>> {
+        const response = await this.getWebhooksRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for likeComment without sending the request
+     */
+    async likeCommentRequestOpts(requestParameters: LikeCommentRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling likeComment().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/comments/{id}/like`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Likes share the site\'s daily limit and rewards.
+     * Like a comment once, even if repeated
+     */
+    async likeCommentRaw(requestParameters: LikeCommentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LikeComment200Response>> {
+        const requestOptions = await this.likeCommentRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LikeComment200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Likes share the site\'s daily limit and rewards.
+     * Like a comment once, even if repeated
+     */
+    async likeComment(requestParameters: LikeCommentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LikeComment200Response> {
+        const response = await this.likeCommentRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for likePost without sending the request
+     */
+    async likePostRequestOpts(requestParameters: LikePostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling likePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/posts/{id}/like`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Likes share the site\'s daily limit and rewards.
+     * Like a post once, even if repeated
+     */
+    async likePostRaw(requestParameters: LikePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LikePost200Response>> {
+        const requestOptions = await this.likePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LikePost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Likes share the site\'s daily limit and rewards.
+     * Like a post once, even if repeated
+     */
+    async likePost(requestParameters: LikePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LikePost200Response> {
+        const response = await this.likePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listBounties without sending the request
+     */
+    async listBountiesRequestOpts(requestParameters: ListBountiesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling listBounties().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/bounties`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List the active bounties of your token
+     */
+    async listBountiesRaw(requestParameters: ListBountiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Bounty>>> {
+        const requestOptions = await this.listBountiesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(BountyFromJSON));
+    }
+
+    /**
+     * List the active bounties of your token
+     */
+    async listBounties(requestParameters: ListBountiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Bounty>> {
+        const response = await this.listBountiesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listBountyApplicants without sending the request
+     */
+    async listBountyApplicantsRequestOpts(requestParameters: ListBountyApplicantsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling listBountyApplicants().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/bounties/{id}/applicants`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List applications for your bounty
+     */
+    async listBountyApplicantsRaw(requestParameters: ListBountyApplicantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<BountyApplicant>>> {
+        const requestOptions = await this.listBountyApplicantsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(BountyApplicantFromJSON));
+    }
+
+    /**
+     * List applications for your bounty
+     */
+    async listBountyApplicants(requestParameters: ListBountyApplicantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<BountyApplicant>> {
+        const response = await this.listBountyApplicantsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listContests without sending the request
+     */
+    async listContestsRequestOpts(requestParameters: ListContestsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling listContests().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/contests`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List your token\'s video contests, latest end first
+     */
+    async listContestsRaw(requestParameters: ListContestsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListContests200Response>> {
+        const requestOptions = await this.listContestsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListContests200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * List your token\'s video contests, latest end first
+     */
+    async listContests(requestParameters: ListContestsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListContests200Response> {
+        const response = await this.listContestsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listConversations without sending the request
+     */
+    async listConversationsRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/conversations`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Start conversations on the website. Listing them does not mark messages as read.
+     * List your private conversations
+     */
+    async listConversationsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ListConversations200ResponseInner>>> {
+        const requestOptions = await this.listConversationsRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ListConversations200ResponseInnerFromJSON));
+    }
+
+    /**
+     * Start conversations on the website. Listing them does not mark messages as read.
+     * List your private conversations
+     */
+    async listConversations(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ListConversations200ResponseInner>> {
+        const response = await this.listConversationsRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listOwnTokens without sending the request
+     */
+    async listOwnTokensRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List your tokens, including those not yet on a blockchain
+     */
+    async listOwnTokensRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<OwnedToken>>> {
+        const requestOptions = await this.listOwnTokensRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(OwnedTokenFromJSON));
+    }
+
+    /**
+     * List your tokens, including those not yet on a blockchain
+     */
+    async listOwnTokens(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<OwnedToken>> {
+        const response = await this.listOwnTokensRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listPostComments without sending the request
+     */
+    async listPostCommentsRequestOpts(requestParameters: ListPostCommentsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling listPostComments().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/posts/{id}/comments`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Newest first. To poll for new comments, pass the largest comment ID you have read as after. Both kinds of API key work for comments and likes. Sign-in tokens do not.
+     * Read comments on a visible post
+     */
+    async listPostCommentsRaw(requestParameters: ListPostCommentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<PostComment>>> {
+        const requestOptions = await this.listPostCommentsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(PostCommentFromJSON));
+    }
+
+    /**
+     * Newest first. To poll for new comments, pass the largest comment ID you have read as after. Both kinds of API key work for comments and likes. Sign-in tokens do not.
+     * Read comments on a visible post
+     */
+    async listPostComments(requestParameters: ListPostCommentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<PostComment>> {
+        const response = await this.listPostCommentsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listProductOrders without sending the request
+     */
+    async listProductOrdersRequestOpts(requestParameters: ListProductOrdersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling listProductOrders().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/products/{id}/orders`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List the orders of your product
+     */
+    async listProductOrdersRaw(requestParameters: ListProductOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ShopOrder>>> {
+        const requestOptions = await this.listProductOrdersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ShopOrderFromJSON));
+    }
+
+    /**
+     * List the orders of your product
+     */
+    async listProductOrders(requestParameters: ListProductOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ShopOrder>> {
+        const response = await this.listProductOrdersRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listProducts without sending the request
+     */
+    async listProductsRequestOpts(requestParameters: ListProductsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling listProducts().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/products`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List the active products of your token
+     */
+    async listProductsRaw(requestParameters: ListProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ShopProduct>>> {
+        const requestOptions = await this.listProductsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ShopProductFromJSON));
+    }
+
+    /**
+     * List the active products of your token
+     */
+    async listProducts(requestParameters: ListProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ShopProduct>> {
+        const response = await this.listProductsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listRewardLinks without sending the request
+     */
+    async listRewardLinksRequestOpts(requestParameters: ListRewardLinksRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['token'] != null) {
+            queryParameters['token'] = requestParameters['token'];
+        }
+
+        if (requestParameters['status'] != null) {
+            queryParameters['status'] = requestParameters['status'];
+        }
+
+        if (requestParameters['reference'] != null) {
+            queryParameters['reference'] = requestParameters['reference'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/reward-links`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Example: GET /dev/api/v2/auth/user/reward-links?token=MYTOKEN&status=active&offset=0&limit=50. Newest first, with the same fields as creation. Filter by token, status or reference. A link of a token you no longer own stays in your list. If status is cancelled and cancelledAt is null, the link is disabled but the return is not confirmed. Repeat DELETE for that link to finish the return. Once confirmed, cancelledAt gives the Unix time in seconds.
+     * List your rewards
+     */
+    async listRewardLinksRaw(requestParameters: ListRewardLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<RewardLink>>> {
+        const requestOptions = await this.listRewardLinksRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(RewardLinkFromJSON));
+    }
+
+    /**
+     * Example: GET /dev/api/v2/auth/user/reward-links?token=MYTOKEN&status=active&offset=0&limit=50. Newest first, with the same fields as creation. Filter by token, status or reference. A link of a token you no longer own stays in your list. If status is cancelled and cancelledAt is null, the link is disabled but the return is not confirmed. Repeat DELETE for that link to finish the return. Once confirmed, cancelledAt gives the Unix time in seconds.
+     * List your rewards
+     */
+    async listRewardLinks(requestParameters: ListRewardLinksRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<RewardLink>> {
+        const response = await this.listRewardLinksRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listTokenPosts without sending the request
+     */
+    async listTokenPostsRequestOpts(requestParameters: ListTokenPostsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling listTokenPosts().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/posts`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List your token\'s posts, newest first
+     */
+    async listTokenPostsRaw(requestParameters: ListTokenPostsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<TokenPost>>> {
+        const requestOptions = await this.listTokenPostsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(TokenPostFromJSON));
+    }
+
+    /**
+     * List your token\'s posts, newest first
+     */
+    async listTokenPosts(requestParameters: ListTokenPostsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<TokenPost>> {
+        const response = await this.listTokenPostsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listTokenVotes without sending the request
+     */
+    async listTokenVotesRequestOpts(requestParameters: ListTokenVotesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling listTokenVotes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/votes`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Open votes come first, newest first in each group. Increase offset by limit to get the next page.
+     * List votes on a token you own
+     */
+    async listTokenVotesRaw(requestParameters: ListTokenVotesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<TokenVote>>> {
+        const requestOptions = await this.listTokenVotesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(TokenVoteFromJSON));
+    }
+
+    /**
+     * Open votes come first, newest first in each group. Increase offset by limit to get the next page.
+     * List votes on a token you own
+     */
+    async listTokenVotes(requestParameters: ListTokenVotesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<TokenVote>> {
+        const response = await this.listTokenVotesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for markConversationRead without sending the request
+     */
+    async markConversationReadRequestOpts(requestParameters: MarkConversationReadRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling markConversationRead().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/conversations/{id}/read`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Mark all messages in a conversation as read
+     */
+    async markConversationReadRaw(requestParameters: MarkConversationReadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.markConversationReadRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Mark all messages in a conversation as read
+     */
+    async markConversationRead(requestParameters: MarkConversationReadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.markConversationReadRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for markNotificationsRead without sending the request
+     */
+    async markNotificationsReadRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/notifications/read`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Mark all notifications as read on the website and in the API
+     */
+    async markNotificationsReadRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.markNotificationsReadRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Mark all notifications as read on the website and in the API
+     */
+    async markNotificationsRead(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.markNotificationsReadRaw(initOverrides);
+    }
+
+    /**
+     * Creates request options for payBountyApplicant without sending the request
+     */
+    async payBountyApplicantRequestOpts(requestParameters: PayBountyApplicantRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling payBountyApplicant().'
+            );
+        }
+
+        if (requestParameters['personId'] == null) {
+            throw new runtime.RequiredError(
+                'personId',
+                'Required parameter "personId" was null or undefined when calling payBountyApplicant().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/bounties/{id}/applicants/{personId}/pay`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{personId}', encodeURIComponent(String(requestParameters['personId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Pay an accepted participant for finished work
+     */
+    async payBountyApplicantRaw(requestParameters: PayBountyApplicantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.payBountyApplicantRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Pay an accepted participant for finished work
+     */
+    async payBountyApplicant(requestParameters: PayBountyApplicantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.payBountyApplicantRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for payContest without sending the request
+     */
+    async payContestRequestOpts(requestParameters: PayContestOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling payContest().'
+            );
+        }
+
+        if (requestParameters['payContestRequest'] == null) {
+            throw new runtime.RequiredError(
+                'payContestRequest',
+                'Required parameter "payContestRequest" was null or undefined when calling payContest().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/contests/{id}/payout`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PayContestRequestToJSON(requestParameters['payContestRequest']),
+        };
+    }
+
+    /**
+     * Before paying, multiply prizeFee from GET by the number of selected entries for the total MINTME fee. Only visible entries can win. Unassigned prizes return to you.
+     * Pay winners once after the deadline and recover unused tokens
+     */
+    async payContestRaw(requestParameters: PayContestOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContestDetails>> {
+        const requestOptions = await this.payContestRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ContestDetailsFromJSON(jsonValue));
+    }
+
+    /**
+     * Before paying, multiply prizeFee from GET by the number of selected entries for the total MINTME fee. Only visible entries can win. Unassigned prizes return to you.
+     * Pay winners once after the deadline and recover unused tokens
+     */
+    async payContest(requestParameters: PayContestOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContestDetails> {
+        const response = await this.payContestRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for placeBatchOrders without sending the request
      */
     async placeBatchOrdersRequestOpts(requestParameters: PlaceBatchOrdersOperationRequest): Promise<runtime.RequestOpts> {
@@ -1950,19 +8714,21 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
+     * A market order (marketPrice true) buys or sells what it can at once. We request cancellation of any unfilled part immediately, but it can still trade until cancellation is confirmed. Check status and filledAmount before placing a replacement order. Status cancelled means that remainingAmount was cancelled. When nothing can be filled, result is 12 and errorCode NOT_ENOUGH_ORDERS. Bonding curve tokens take only market orders: an order with a price is refused with errorCode INVALID_PARAMETER and nothing is traded. Wait at least 1 second between requests to place or cancel orders, even when switching between the two. A batch of up to 5 orders counts as one request. If you send a request too soon, the API returns 403 with errorCode TOO_MANY_REQUESTS. Wait 1 second and try again.
      * Place batch orders on specific markets
      */
-    async placeBatchOrdersRaw(requestParameters: PlaceBatchOrdersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<OrderResult>>> {
+    async placeBatchOrdersRaw(requestParameters: PlaceBatchOrdersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<BatchOrderResult>>> {
         const requestOptions = await this.placeBatchOrdersRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(OrderResultFromJSON));
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(BatchOrderResultFromJSON));
     }
 
     /**
+     * A market order (marketPrice true) buys or sells what it can at once. We request cancellation of any unfilled part immediately, but it can still trade until cancellation is confirmed. Check status and filledAmount before placing a replacement order. Status cancelled means that remainingAmount was cancelled. When nothing can be filled, result is 12 and errorCode NOT_ENOUGH_ORDERS. Bonding curve tokens take only market orders: an order with a price is refused with errorCode INVALID_PARAMETER and nothing is traded. Wait at least 1 second between requests to place or cancel orders, even when switching between the two. A batch of up to 5 orders counts as one request. If you send a request too soon, the API returns 403 with errorCode TOO_MANY_REQUESTS. Wait 1 second and try again.
      * Place batch orders on specific markets
      */
-    async placeBatchOrders(requestParameters: PlaceBatchOrdersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<OrderResult>> {
+    async placeBatchOrders(requestParameters: PlaceBatchOrdersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<BatchOrderResult>> {
         const response = await this.placeBatchOrdersRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2013,6 +8779,7 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
+     * A market order (marketPrice true) buys or sells what it can at once. We request cancellation of any unfilled part immediately, but it can still trade until cancellation is confirmed. Check status and filledAmount before placing a replacement order. Status cancelled means that remainingAmount was cancelled. When nothing can be filled, result is 12 and errorCode NOT_ENOUGH_ORDERS. Bonding curve tokens take only market orders: an order with a price is refused with errorCode INVALID_PARAMETER and nothing is traded. Wait at least 1 second between requests to place or cancel orders, even when switching between the two. A batch of up to 5 orders counts as one request. If you send a request too soon, the API returns 403 with errorCode TOO_MANY_REQUESTS. Wait 1 second and try again.
      * Place an order on a specific market
      */
     async placeOrderRaw(requestParameters: PlaceOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OrderResult>> {
@@ -2023,10 +8790,911 @@ export class MintMeApi extends runtime.BaseAPI {
     }
 
     /**
+     * A market order (marketPrice true) buys or sells what it can at once. We request cancellation of any unfilled part immediately, but it can still trade until cancellation is confirmed. Check status and filledAmount before placing a replacement order. Status cancelled means that remainingAmount was cancelled. When nothing can be filled, result is 12 and errorCode NOT_ENOUGH_ORDERS. Bonding curve tokens take only market orders: an order with a price is refused with errorCode INVALID_PARAMETER and nothing is traded. Wait at least 1 second between requests to place or cancel orders, even when switching between the two. A batch of up to 5 orders counts as one request. If you send a request too soon, the API returns 403 with errorCode TOO_MANY_REQUESTS. Wait 1 second and try again.
      * Place an order on a specific market
      */
     async placeOrder(requestParameters: PlaceOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OrderResult> {
         const response = await this.placeOrderRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for placeTokenInitialOrders without sending the request
+     */
+    async placeTokenInitialOrdersRequestOpts(requestParameters: PlaceTokenInitialOrdersOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling placeTokenInitialOrders().'
+            );
+        }
+
+        if (requestParameters['placeTokenInitialOrdersRequest'] == null) {
+            throw new runtime.RequiredError(
+                'placeTokenInitialOrdersRequest',
+                'Required parameter "placeTokenInitialOrdersRequest" was null or undefined when calling placeTokenInitialOrders().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/initial-orders`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PlaceTokenInitialOrdersRequestToJSON(requestParameters['placeTokenInitialOrdersRequest']),
+        };
+    }
+
+    /**
+     * Offer equal amounts in 100 orders on an open market of a deployed ordinary token. Each offer must be worth at least $0.10.
+     * Place the first sell offers
+     */
+    async placeTokenInitialOrdersRaw(requestParameters: PlaceTokenInitialOrdersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PlaceTokenInitialOrders201Response>> {
+        const requestOptions = await this.placeTokenInitialOrdersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PlaceTokenInitialOrders201ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Offer equal amounts in 100 orders on an open market of a deployed ordinary token. Each offer must be worth at least $0.10.
+     * Place the first sell offers
+     */
+    async placeTokenInitialOrders(requestParameters: PlaceTokenInitialOrdersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PlaceTokenInitialOrders201Response> {
+        const response = await this.placeTokenInitialOrdersRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for refundProductOrder without sending the request
+     */
+    async refundProductOrderRequestOpts(requestParameters: RefundProductOrderRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling refundProductOrder().'
+            );
+        }
+
+        if (requestParameters['orderId'] == null) {
+            throw new runtime.RequiredError(
+                'orderId',
+                'Required parameter "orderId" was null or undefined when calling refundProductOrder().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/products/{id}/orders/{orderId}/refund`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{orderId}', encodeURIComponent(String(requestParameters['orderId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Return the purchase price to the buyer
+     */
+    async refundProductOrderRaw(requestParameters: RefundProductOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ShopOrder>> {
+        const requestOptions = await this.refundProductOrderRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ShopOrderFromJSON(jsonValue));
+    }
+
+    /**
+     * Return the purchase price to the buyer
+     */
+    async refundProductOrder(requestParameters: RefundProductOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ShopOrder> {
+        const response = await this.refundProductOrderRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for removeBountyApplicant without sending the request
+     */
+    async removeBountyApplicantRequestOpts(requestParameters: RemoveBountyApplicantRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling removeBountyApplicant().'
+            );
+        }
+
+        if (requestParameters['personId'] == null) {
+            throw new runtime.RequiredError(
+                'personId',
+                'Required parameter "personId" was null or undefined when calling removeBountyApplicant().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/bounties/{id}/applicants/{personId}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{personId}', encodeURIComponent(String(requestParameters['personId'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Refuse an application or free an unpaid place
+     */
+    async removeBountyApplicantRaw(requestParameters: RemoveBountyApplicantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.removeBountyApplicantRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Refuse an application or free an unpaid place
+     */
+    async removeBountyApplicant(requestParameters: RemoveBountyApplicantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.removeBountyApplicantRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for removeDiscordRoleLimit without sending the request
+     */
+    async removeDiscordRoleLimitRequestOpts(requestParameters: RemoveDiscordRoleLimitRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling removeDiscordRoleLimit().'
+            );
+        }
+
+        if (requestParameters['roleId'] == null) {
+            throw new runtime.RequiredError(
+                'roleId',
+                'Required parameter "roleId" was null or undefined when calling removeDiscordRoleLimit().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/discord/roles/{roleId}`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+        urlPath = urlPath.replace('{roleId}', encodeURIComponent(String(requestParameters['roleId'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Use both API keys. You can remove a saved limit even after the role was deleted on Discord. MintMe updates members\' roles using the remaining limits.
+     * Remove a balance limit without deleting the Discord role
+     */
+    async removeDiscordRoleLimitRaw(requestParameters: RemoveDiscordRoleLimitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.removeDiscordRoleLimitRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Use both API keys. You can remove a saved limit even after the role was deleted on Discord. MintMe updates members\' roles using the remaining limits.
+     * Remove a balance limit without deleting the Discord role
+     */
+    async removeDiscordRoleLimit(requestParameters: RemoveDiscordRoleLimitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.removeDiscordRoleLimitRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for searchTokens without sending the request
+     */
+    async searchTokensRequestOpts(requestParameters: SearchTokensRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/dev/api/v2/open/tokens`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Includes tokens not yet on a blockchain. Results are alphabetical and may be cached for one minute.
+     * Find public tokens by the beginning of their name
+     */
+    async searchTokensRaw(requestParameters: SearchTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<SearchTokens200ResponseInner>>> {
+        const requestOptions = await this.searchTokensRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(SearchTokens200ResponseInnerFromJSON));
+    }
+
+    /**
+     * Includes tokens not yet on a blockchain. Results are alphabetical and may be cached for one minute.
+     * Find public tokens by the beginning of their name
+     */
+    async searchTokens(requestParameters: SearchTokensRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<SearchTokens200ResponseInner>> {
+        const response = await this.searchTokensRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for sendConversationMessage without sending the request
+     */
+    async sendConversationMessageRequestOpts(requestParameters: SendConversationMessageOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling sendConversationMessage().'
+            );
+        }
+
+        if (requestParameters['sendConversationMessageRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sendConversationMessageRequest',
+                'Required parameter "sendConversationMessageRequest" was null or undefined when calling sendConversationMessage().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/conversations/{id}/messages`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SendConversationMessageRequestToJSON(requestParameters['sendConversationMessageRequest']),
+        };
+    }
+
+    /**
+     * The website\'s blocking rules, token requirements and notification settings apply.
+     * Send a message in an existing conversation
+     */
+    async sendConversationMessageRaw(requestParameters: SendConversationMessageOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PrivateMessage>> {
+        const requestOptions = await this.sendConversationMessageRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PrivateMessageFromJSON(jsonValue));
+    }
+
+    /**
+     * The website\'s blocking rules, token requirements and notification settings apply.
+     * Send a message in an existing conversation
+     */
+    async sendConversationMessage(requestParameters: SendConversationMessageOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PrivateMessage> {
+        const response = await this.sendConversationMessageRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for setDiscordRoleLimit without sending the request
+     */
+    async setDiscordRoleLimitRequestOpts(requestParameters: SetDiscordRoleLimitOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling setDiscordRoleLimit().'
+            );
+        }
+
+        if (requestParameters['roleId'] == null) {
+            throw new runtime.RequiredError(
+                'roleId',
+                'Required parameter "roleId" was null or undefined when calling setDiscordRoleLimit().'
+            );
+        }
+
+        if (requestParameters['setDiscordRoleLimitRequest'] == null) {
+            throw new runtime.RequiredError(
+                'setDiscordRoleLimitRequest',
+                'Required parameter "setDiscordRoleLimitRequest" was null or undefined when calling setDiscordRoleLimit().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/discord/roles/{roleId}`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+        urlPath = urlPath.replace('{roleId}', encodeURIComponent(String(requestParameters['roleId'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SetDiscordRoleLimitRequestToJSON(requestParameters['setDiscordRoleLimitRequest']),
+        };
+    }
+
+    /**
+     * Use both API keys. Members receive the highest role they qualify for. Each limit must be unique for this token.
+     * Set or change the minimum balance for a Discord role
+     */
+    async setDiscordRoleLimitRaw(requestParameters: SetDiscordRoleLimitOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SetDiscordRoleLimit200Response>> {
+        const requestOptions = await this.setDiscordRoleLimitRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SetDiscordRoleLimit200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Use both API keys. Members receive the highest role they qualify for. Each limit must be unique for this token.
+     * Set or change the minimum balance for a Discord role
+     */
+    async setDiscordRoleLimit(requestParameters: SetDiscordRoleLimitOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SetDiscordRoleLimit200Response> {
+        const response = await this.setDiscordRoleLimitRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for unblockConversationParticipant without sending the request
+     */
+    async unblockConversationParticipantRequestOpts(requestParameters: UnblockConversationParticipantRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling unblockConversationParticipant().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/conversations/{id}/block`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Unblock the other person in this conversation
+     */
+    async unblockConversationParticipantRaw(requestParameters: UnblockConversationParticipantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.unblockConversationParticipantRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Unblock the other person in this conversation
+     */
+    async unblockConversationParticipant(requestParameters: UnblockConversationParticipantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.unblockConversationParticipantRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for unlikeComment without sending the request
+     */
+    async unlikeCommentRequestOpts(requestParameters: UnlikeCommentRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling unlikeComment().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/comments/{id}/like`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Remove your like from a comment
+     */
+    async unlikeCommentRaw(requestParameters: UnlikeCommentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.unlikeCommentRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Remove your like from a comment
+     */
+    async unlikeComment(requestParameters: UnlikeCommentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.unlikeCommentRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for unlikePost without sending the request
+     */
+    async unlikePostRequestOpts(requestParameters: UnlikePostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling unlikePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/posts/{id}/like`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Remove your like from a post
+     */
+    async unlikePostRaw(requestParameters: UnlikePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.unlikePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Remove your like from a post
+     */
+    async unlikePost(requestParameters: UnlikePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.unlikePostRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for updateNotificationSettings without sending the request
+     */
+    async updateNotificationSettingsRequestOpts(requestParameters: UpdateNotificationSettingsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['requestBody'] == null) {
+            throw new runtime.RequiredError(
+                'requestBody',
+                'Required parameter "requestBody" was null or undefined when calling updateNotificationSettings().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/notifications/settings`;
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: requestParameters['requestBody'],
+        };
+    }
+
+    /**
+     * Send one or more kinds and channels returned by GET settings. Set true to enable or false to disable. Other preferences and per-token mutes stay unchanged.
+     * Change website or email preferences
+     */
+    async updateNotificationSettingsRaw(requestParameters: UpdateNotificationSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.updateNotificationSettingsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Send one or more kinds and channels returned by GET settings. Set true to enable or false to disable. Other preferences and per-token mutes stay unchanged.
+     * Change website or email preferences
+     */
+    async updateNotificationSettings(requestParameters: UpdateNotificationSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.updateNotificationSettingsRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for updateOwnToken without sending the request
+     */
+    async updateOwnTokenRequestOpts(requestParameters: UpdateOwnTokenRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling updateOwnToken().'
+            );
+        }
+
+        if (requestParameters['tokenPageUpdate'] == null) {
+            throw new runtime.RequiredError(
+                'tokenPageUpdate',
+                'Required parameter "tokenPageUpdate" was null or undefined when calling updateOwnToken().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TokenPageUpdateToJSON(requestParameters['tokenPageUpdate']),
+        };
+    }
+
+    /**
+     * Send only the fields to change. An empty string removes a social link. For the website use website-confirmation. Rename or delete a token only on the site.
+     * Edit your token page
+     */
+    async updateOwnTokenRaw(requestParameters: UpdateOwnTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OwnedToken>> {
+        const requestOptions = await this.updateOwnTokenRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OwnedTokenFromJSON(jsonValue));
+    }
+
+    /**
+     * Send only the fields to change. An empty string removes a social link. For the website use website-confirmation. Rename or delete a token only on the site.
+     * Edit your token page
+     */
+    async updateOwnToken(requestParameters: UpdateOwnTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OwnedToken> {
+        const response = await this.updateOwnTokenRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for uploadTokenImage without sending the request
+     */
+    async uploadTokenImageRequestOpts(requestParameters: UploadTokenImageRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['name'] == null) {
+            throw new runtime.RequiredError(
+                'name',
+                'Required parameter "name" was null or undefined when calling uploadTokenImage().'
+            );
+        }
+
+        if (requestParameters['purpose'] == null) {
+            throw new runtime.RequiredError(
+                'purpose',
+                'Required parameter "purpose" was null or undefined when calling uploadTokenImage().'
+            );
+        }
+
+        if (requestParameters['file'] == null) {
+            throw new runtime.RequiredError(
+                'file',
+                'Required parameter "file" was null or undefined when calling uploadTokenImage().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("OAuthToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // PrivateKey authentication
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-ID"] = await this.configuration.apiKey("X-API-ID"); // PublicKey authentication
+        }
+
+        const consumes: runtime.Consume[] = [
+            { contentType: 'multipart/form-data' },
+        ];
+        const canConsumeForm = runtime.canConsumeForm(consumes);
+
+        let formParams: { append(param: string, value: any): any };
+        if (canConsumeForm) {
+            formParams = new FormData();
+        } else {
+            formParams = new URLSearchParams();
+        }
+
+        if (requestParameters['purpose'] != null) {
+            formParams.append('purpose', requestParameters['purpose'] as any);
+        }
+
+        if (requestParameters['file'] != null) {
+            formParams.append('file', requestParameters['file'] as any);
+        }
+
+
+        let urlPath = `/dev/api/v2/auth/user/tokens/{name}/images`;
+        urlPath = urlPath.replace('{name}', encodeURIComponent(String(requestParameters['name'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: formParams,
+        };
+    }
+
+    /**
+     * Send a finished image. A logo or cover replaces the previous one immediately. For a post, put the returned URL on its own line in the post text. This does not publish a post or change the logo or cover.
+     * Upload a logo, cover or post image for your token
+     */
+    async uploadTokenImageRaw(requestParameters: UploadTokenImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UploadTokenImage201Response>> {
+        const requestOptions = await this.uploadTokenImageRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => UploadTokenImage201ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Send a finished image. A logo or cover replaces the previous one immediately. For a post, put the returned URL on its own line in the post text. This does not publish a post or change the logo or cover.
+     * Upload a logo, cover or post image for your token
+     */
+    async uploadTokenImage(requestParameters: UploadTokenImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UploadTokenImage201Response> {
+        const response = await this.uploadTokenImageRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2078,17 +9746,17 @@ export class MintMeApi extends runtime.BaseAPI {
     /**
      * Withdraw to specific address
      */
-    async withdrawRaw(requestParameters: WithdrawOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WithdrawResult>> {
+    async withdrawRaw(requestParameters: WithdrawOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WithdrawRefused>> {
         const requestOptions = await this.withdrawRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => WithdrawResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => WithdrawRefusedFromJSON(jsonValue));
     }
 
     /**
      * Withdraw to specific address
      */
-    async withdraw(requestParameters: WithdrawOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WithdrawResult> {
+    async withdraw(requestParameters: WithdrawOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WithdrawRefused> {
         const response = await this.withdrawRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2133,3 +9801,84 @@ export const GetMarketIntervalEnum = {
     _7d: '7d',
 } as const;
 export type GetMarketIntervalEnum = typeof GetMarketIntervalEnum[keyof typeof GetMarketIntervalEnum];
+/**
+ * @export
+ */
+export const GetNotificationsTypesEnum = {
+    NewFollower: 'new_follower',
+    NewMessage: 'new_message',
+    PostComment: 'post.comment',
+    PostLike: 'post.like',
+    CommentLike: 'comment.like',
+    MentionPost: 'mention.post',
+    MentionComment: 'mention.comment',
+    ThreadComment: 'thread.comment',
+    NewPost: 'new_post',
+    NewPostRewards: 'new_post.rewards',
+    NewTip: 'new_tip',
+    Deposit: 'deposit',
+    Withdrawal: 'withdrawal',
+    TransactionDelayed: 'transaction.delayed',
+    NewInvestor: 'new_investor',
+    NewBuyOrder: 'new_buy_order',
+    Filled: 'filled',
+    Cancelled: 'cancelled',
+    MarketCreated: 'market.created',
+    Deployed: 'deployed',
+    FreeDeployUnlocked: 'free_deploy.unlocked',
+    TokenMarketingTips: 'token_marketing_tips',
+    Broadcast: 'broadcast',
+    RewardNew: 'reward.new',
+    BountyNew: 'bounty.new',
+    RewardParticipant: 'reward.participant',
+    RewardParticipantRejected: 'reward.participant.rejected',
+    RewardParticipantDelivered: 'reward.participant.delivered',
+    RewardParticipantRefunded: 'reward.participant.refunded',
+    RewardVolunteerNew: 'reward.volunteer.new',
+    RewardVolunteerAccepted: 'reward.volunteer.accepted',
+    RewardVolunteerCompleted: 'reward.volunteer.completed',
+    RewardVolunteerRejected: 'reward.volunteer.rejected',
+    ChallengeStarted: 'challenge.started',
+    ChallengePickWinners: 'challenge.pick_winners',
+    ChallengeReminder: 'challenge.reminder',
+    ChallengeWon: 'challenge.won',
+    ChallengeExpired: 'challenge.expired',
+    ChallengeRepeatFailed: 'challenge.repeat_failed',
+} as const;
+export type GetNotificationsTypesEnum = typeof GetNotificationsTypesEnum[keyof typeof GetNotificationsTypesEnum];
+/**
+ * @export
+ */
+export const GetTokenSalesFormatEnum = {
+    Json: 'json',
+    Csv: 'csv',
+} as const;
+export type GetTokenSalesFormatEnum = typeof GetTokenSalesFormatEnum[keyof typeof GetTokenSalesFormatEnum];
+/**
+ * @export
+ */
+export const GetUserFinishedOrdersSideEnum = {
+    Sell: 'sell',
+    Buy: 'buy',
+} as const;
+export type GetUserFinishedOrdersSideEnum = typeof GetUserFinishedOrdersSideEnum[keyof typeof GetUserFinishedOrdersSideEnum];
+/**
+ * @export
+ */
+export const ListRewardLinksStatusEnum = {
+    Pending: 'pending',
+    Active: 'active',
+    Unavailable: 'unavailable',
+    Claimed: 'claimed',
+    Cancelled: 'cancelled',
+} as const;
+export type ListRewardLinksStatusEnum = typeof ListRewardLinksStatusEnum[keyof typeof ListRewardLinksStatusEnum];
+/**
+ * @export
+ */
+export const UploadTokenImagePurposeEnum = {
+    Logo: 'logo',
+    Cover: 'cover',
+    Post: 'post',
+} as const;
+export type UploadTokenImagePurposeEnum = typeof UploadTokenImagePurposeEnum[keyof typeof UploadTokenImagePurposeEnum];

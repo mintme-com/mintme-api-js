@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * MintMe API
- * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
+ * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  A token from \"Sign in with MintMe\" belongs to a visitor of your website or game. It opens only the endpoints whose description names a scope the visitor agreed to, for example `/dev/api/v2/auth/user/me` with `profile`. Every other endpoint that needs credentials answers it with HTTP 403.  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,13 +14,13 @@
 
 import { mapValues } from '../runtime.js';
 /**
- * What went wrong, in message or, for some endpoints, in error.
+ * Check errorCode in your program: its values do not change. The text can change; it is in message or, for some endpoints, in error.
  * @export
  * @interface ErrorResponse
  */
 export interface ErrorResponse {
     /**
-     * Error code, usually the HTTP status code
+     * Usually the HTTP status code. Not present in every answer.
      */
     code?: number | undefined;
     /**
@@ -31,6 +31,14 @@ export interface ErrorResponse {
      * 
      */
     error?: string | undefined;
+    /**
+     * Stable name of the error, for example INVALID_PARAMETER. Not present in every answer.
+     */
+    errorCode?: string | undefined;
+    /**
+     * Name of the wrong or missing parameter, when there is one
+     */
+    parameter?: string | undefined;
 }
 
 /**
@@ -53,6 +61,8 @@ export function ErrorResponseFromJSONTyped(json: any, ignoreDiscriminator: boole
         'code': json['code'] == null ? undefined : json['code'],
         'message': json['message'] == null ? undefined : json['message'],
         'error': json['error'] == null ? undefined : json['error'],
+        'errorCode': json['errorCode'] == null ? undefined : json['errorCode'],
+        'parameter': json['parameter'] == null ? undefined : json['parameter'],
     };
 }
 
@@ -70,6 +80,8 @@ export function ErrorResponseToJSONTyped(value?: ErrorResponse | null, ignoreDis
         'code': value['code'],
         'message': value['message'],
         'error': value['error'],
+        'errorCode': value['errorCode'],
+        'parameter': value['parameter'],
     };
 }
 

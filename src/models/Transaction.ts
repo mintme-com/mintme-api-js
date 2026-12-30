@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * MintMe API
- * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
+ * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  A token from \"Sign in with MintMe\" belongs to a visitor of your website or game. It opens only the endpoints whose description names a scope the visitor agreed to, for example `/dev/api/v2/auth/user/me` with `profile`. Every other endpoint that needs credentials answers it with HTTP 403.  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -64,7 +64,7 @@ export interface Transaction {
     /**
      * 
      */
-    tradable: Currency;
+    tradable?: Currency | null | undefined;
     /**
      * 
      */
@@ -93,7 +93,6 @@ export interface Transaction {
 export function instanceOfTransaction(value: object): value is Transaction {
     if (!('date' in value) || value['date'] === undefined) return false;
     if (!('amount' in value) || value['amount'] === undefined) return false;
-    if (!('tradable' in value) || value['tradable'] === undefined) return false;
     if (!('status' in value) || value['status'] === undefined) return false;
     if (!('type' in value) || value['type'] === undefined) return false;
     if (!('isBonus' in value) || value['isBonus'] === undefined) return false;
@@ -116,7 +115,7 @@ export function TransactionFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'blockchain': json['blockchain'] === undefined ? undefined : json['blockchain'] === null ? null : CurrencyFromJSON(json['blockchain']),
         'amount': json['amount'],
         'fee': json['fee'] === undefined ? undefined : json['fee'] === null ? null : json['fee'],
-        'tradable': CurrencyFromJSON(json['tradable']),
+        'tradable': json['tradable'] === undefined ? undefined : json['tradable'] === null ? null : CurrencyFromJSON(json['tradable']),
         'status': TransactionStatusFromJSON(json['status']),
         'type': TransactionTypeFromJSON(json['type']),
         'isBonus': json['isBonus'],

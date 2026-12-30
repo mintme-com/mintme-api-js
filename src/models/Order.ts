@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * MintMe API
- * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
+ * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  A token from \"Sign in with MintMe\" belongs to a visitor of your website or game. It opens only the endpoints whose description names a scope the visitor agreed to, for example `/dev/api/v2/auth/user/me` with `profile`. Every other endpoint that needs credentials answers it with HTTP 403.  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -36,17 +36,13 @@ export interface Order {
      */
     timestamp?: number | null | undefined;
     /**
-     * Creation time in Unix seconds, for active orders only
+     * Creation time in Unix seconds, for orders only, not for trades
      */
     createdTimestamp?: number | null | undefined;
     /**
      * 1 - sell, 2 - buy, 3 - donation
      */
     side: number;
-    /**
-     * 
-     */
-    amount: string;
     /**
      * 
      */
@@ -58,6 +54,10 @@ export interface Order {
     /**
      * 
      */
+    amount: string;
+    /**
+     * 
+     */
     price: string;
 }
 
@@ -66,8 +66,8 @@ export interface Order {
  */
 export function instanceOfOrder(value: object): value is Order {
     if (!('side' in value) || value['side'] === undefined) return false;
-    if (!('amount' in value) || value['amount'] === undefined) return false;
     if (!('market' in value) || value['market'] === undefined) return false;
+    if (!('amount' in value) || value['amount'] === undefined) return false;
     if (!('price' in value) || value['price'] === undefined) return false;
     return true;
 }
@@ -86,9 +86,9 @@ export function OrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ord
         'timestamp': json['timestamp'] === undefined ? undefined : json['timestamp'] === null ? null : json['timestamp'],
         'createdTimestamp': json['createdTimestamp'] === undefined ? undefined : json['createdTimestamp'] === null ? null : json['createdTimestamp'],
         'side': json['side'],
-        'amount': json['amount'],
         'fee': json['fee'] === undefined ? undefined : json['fee'] === null ? null : json['fee'],
         'market': MarketFromJSON(json['market']),
+        'amount': json['amount'],
         'price': json['price'],
     };
 }
@@ -108,9 +108,9 @@ export function OrderToJSONTyped(value?: Order | null, ignoreDiscriminator: bool
         'timestamp': value['timestamp'],
         'createdTimestamp': value['createdTimestamp'],
         'side': value['side'],
-        'amount': value['amount'],
         'fee': value['fee'],
         'market': MarketToJSON(value['market']),
+        'amount': value['amount'],
         'price': value['price'],
     };
 }

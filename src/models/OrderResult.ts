@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * MintMe API
- * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
+ * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  A token from \"Sign in with MintMe\" belongs to a visitor of your website or game. It opens only the endpoints whose description names a scope the visitor agreed to, for example `/dev/api/v2/auth/user/me` with `profile`. Every other endpoint that needs credentials answers it with HTTP 403.  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,7 +20,7 @@ import { mapValues } from '../runtime.js';
  */
 export interface OrderResult {
     /**
-     * 1 - placed, 2 - failed (it may still have been placed when the trading engine did not answer in time: check your orders before trying again), 3 - insufficient balance, 11 - amount too small, 12 - not enough orders to trade with
+     * 1 - placed, 2 - failed, 3 - insufficient balance, 11 - amount too small, 12 - not enough orders to trade with. A market order of which only a part was filled also has 1: check status.
      */
     result: number;
     /**
@@ -31,7 +31,36 @@ export interface OrderResult {
      * 
      */
     message: string;
+    /**
+     * Only when the order was not placed. EXECUTION_UNKNOWN means that it may have been placed: check your active orders and balance before you send it again. NOT_ENOUGH_ORDERS: nothing of a market order could be filled, so all of it was cancelled.
+     */
+    errorCode?: string | undefined;
+    /**
+     * Only for a placed market order, except on bonding curve markets. filled: all of it. cancelled: a part was filled and the rest was cancelled. partially_filled or open: we could not confirm that the rest was cancelled, so it may still be open: check the order and cancel it.
+     */
+    status?: OrderResultStatusEnum | undefined;
+    /**
+     * Amount bought or sold, in the same coin or token as amountInput. Present together with status.
+     */
+    filledAmount?: string | undefined;
+    /**
+     * Amount not bought or sold, in the same coin or token as amountInput. Present together with status. When you buy a token, the fee is set aside first, so the two amounts together are lower than amountInput.
+     */
+    remainingAmount?: string | undefined;
 }
+
+
+/**
+ * @export
+ */
+export const OrderResultStatusEnum = {
+    Filled: 'filled',
+    Cancelled: 'cancelled',
+    PartiallyFilled: 'partially_filled',
+    Open: 'open',
+} as const;
+export type OrderResultStatusEnum = typeof OrderResultStatusEnum[keyof typeof OrderResultStatusEnum];
+
 
 /**
  * Check if a given object implements the OrderResult interface.
@@ -56,6 +85,10 @@ export function OrderResultFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'result': json['result'],
         'orderId': json['orderId'],
         'message': json['message'],
+        'errorCode': json['errorCode'] == null ? undefined : json['errorCode'],
+        'status': json['status'] == null ? undefined : json['status'],
+        'filledAmount': json['filledAmount'] == null ? undefined : json['filledAmount'],
+        'remainingAmount': json['remainingAmount'] == null ? undefined : json['remainingAmount'],
     };
 }
 
@@ -73,6 +106,10 @@ export function OrderResultToJSONTyped(value?: OrderResult | null, ignoreDiscrim
         'result': value['result'],
         'orderId': value['orderId'],
         'message': value['message'],
+        'errorCode': value['errorCode'],
+        'status': value['status'],
+        'filledAmount': value['filledAmount'],
+        'remainingAmount': value['remainingAmount'],
     };
 }
 

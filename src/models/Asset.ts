@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * MintMe API
- * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
+ * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  A token from \"Sign in with MintMe\" belongs to a visitor of your website or game. It opens only the endpoints whose description names a scope the visitor agreed to, for example `/dev/api/v2/auth/user/me` with `profile`. Every other endpoint that needs credentials answers it with HTTP 403.  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,15 +24,15 @@ export interface Asset {
      */
     name: string;
     /**
-     * Network of the token in lower case; tokens only
+     * Main network of the token in lower case; tokens only
      */
     typeOfToken?: string | undefined;
     /**
-     * 
+     * false while withdrawals are switched off
      */
     canWithdraw: boolean;
     /**
-     * 
+     * false while deposits are switched off
      */
     canDeposit: boolean;
     /**
@@ -52,7 +52,7 @@ export interface Asset {
      */
     takerFee: string;
     /**
-     * CoinMarketCap id; coins only
+     * CoinMarketCap id; only for coins listed there
      */
     unifiedCryptoassetId?: number | undefined;
     /**

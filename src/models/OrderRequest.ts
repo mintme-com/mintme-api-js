@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * MintMe API
- * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
+ * Market data, trading and wallet API of the MintMe exchange.  Endpoints under `/dev/api/v2/open/` need no credentials. All other endpoints need both API key headers (`X-API-ID` and `X-API-KEY`) or an OAuth access token (`Authorization: Bearer {token}`).  A token from \"Sign in with MintMe\" belongs to a visitor of your website or game. It opens only the endpoints whose description names a scope the visitor agreed to, for example `/dev/api/v2/auth/user/me` with `profile`. Every other endpoint that needs credentials answers it with HTTP 403.  Prices, amounts, volumes and fees in responses are decimal strings, so that no precision is lost.  Requests are limited to 5 per second with bursts of up to 10. Requests above the limit get HTTP 503. 
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime.js';
 /**
- * All fields are required. Send an empty string for a price or amount that does not apply.
+ * All fields are required. Send an empty string for a price or amount that does not apply. The price of a market order may be empty or "0".
  * @export
  * @interface OrderRequest
  */
@@ -32,11 +32,11 @@ export interface OrderRequest {
      */
     action: OrderRequestActionEnum;
     /**
-     * Amount to buy or sell in base, up to 99999999.9999; when buying a bonding curve token, the amount to spend in quote. Empty for a donation.
+     * Amount to buy or sell in base, up to 99999999.9999; when buying a bonding curve token, the amount to spend in quote. Empty for a donation. An amount with more decimal places than amount_precision of the market (see /dev/api/v2/open/markets/) is refused with errorCode INVALID_PARAMETER.
      */
     amountInput: string;
     /**
-     * Price in quote, up to 99999999.9999. Empty when marketPrice is true or for a donation.
+     * Price in quote, up to 99999999.9999. Empty or "0" when marketPrice is true, empty for a donation. Bonding curve tokens do not take a price.
      */
     priceInput: string;
     /**
@@ -44,7 +44,7 @@ export interface OrderRequest {
      */
     donationAmount: string;
     /**
-     * Trade at the market price
+     * Trade at the market price. We request cancellation of any unfilled part immediately, but it can still trade until cancellation is confirmed. Check status and filledAmount before placing a replacement order. Always true for a bonding curve token, whose curve sets the price.
      */
     marketPrice: boolean;
 }
