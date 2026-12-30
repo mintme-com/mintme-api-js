@@ -67,6 +67,9 @@ API that MintMe publishes at https://www.mintme.com/dev/documentation/v2.json. U
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/local" openapitools/openapi-generator-cli:v7.29.0 generate -c /local/openapi-generator.yaml
 ```
 
+Then raise the version in `package.json` and `openapi-generator.yaml`, and create a GitHub release with the same version, for example `v1.0.1`. It publishes the
+library to npm by itself.
+
 ## Licence
 
 [MIT](LICENSE)

@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "description": "Official MintMe API library for JavaScript and TypeScript: live prices, order books, candles, trading, wallet and token creation",
   "keywords": ["mintme", "crypto", "exchange", "trading", "token", "api"],
-  "homepage": "https://www.mintme.com",
+  "homepage": "https://www.mintme.com/dev/documentation/v2/guide",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mintme-com/mintme-api-js.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "MintMe (https://www.mintme.com)",
   "license": "MIT",
   "main": "./dist/index.js",
